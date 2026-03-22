@@ -1,0 +1,3618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F4 Survey - Liquid Glass</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --glass-hover: rgba(255, 255, 255, 0.12);
+            --accent-1: #67e8f9;
+            --accent-2: #a78bfa;
+            --accent-3: #f9a8d4;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: white;
+            line-height: 1.6;
+        }
+
+        /* Static Background - No Animation */
+        .bg-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            will-change: transform;
+        }
+
+        .bg-blob-1 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(6,182,212,0.5), rgba(59,130,246,0.3));
+            top: -150px;
+            left: -100px;
+        }
+
+        .bg-blob-2 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(139,92,246,0.4), rgba(236,72,153,0.3));
+            bottom: -100px;
+            right: -100px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 10px 24px;
+            border-radius: 50px;
+            color: var(--accent-1);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 20px rgba(6,182,212,0.15);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 5px;
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+            background-size: 200% 100%;
+            border-radius: 20px;
+            width: 0%;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 15px rgba(103,232,249,0.3);
+        }
+
+        .progress-text {
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 16px;
+            animation: slideUp 0.5s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            will-change: transform;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.05s; }
+        .card:nth-child(2) { animation-delay: 0.1s; }
+        .card:nth-child(3) { animation-delay: 0.15s; }
+        .card:nth-child(4) { animation-delay: 0.2s; }
+        .card:nth-child(5) { animation-delay: 0.25s; }
+        .card:nth-child(6) { animation-delay: 0.3s; }
+        .card:nth-child(7) { animation-delay: 0.35s; }
+        .card:nth-child(8) { animation-delay: 0.4s; }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card:hover {
+            background: var(--glass-hover);
+            border-color: rgba(103,232,249,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(103,232,249,0.1);
+        }
+
+        /* Question Header */
+        .question-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 12px;
+        }
+
+        .q-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, rgba(103,232,249,0.8), rgba(167,139,250,0.8));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(103,232,249,0.3);
+        }
+
+        .q-text {
+            font-size: 1.05rem;
+            font-weight: 400;
+            color: rgba(255,255,255,0.95);
+            line-height: 1.5;
+        }
+
+        /* Inputs */
+        .input-group {
+            margin-bottom: 12px;
+        }
+
+        .label {
+            display: block;
+            margin-bottom: 6px;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            color: white;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .input::placeholder {
+            color: rgba(255,255,255,0.35);
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: rgba(103,232,249,0.5);
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 0 20px rgba(103,232,249,0.1);
+        }
+
+        /* Options Grid */
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+        }
+
+        .option {
+            padding: 16px 12px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(103,232,249,0.4);
+            transform: translateY(-2px);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, rgba(103,232,249,0.2), rgba(167,139,250,0.2));
+            border-color: rgba(103,232,249,0.6);
+            box-shadow: 0 8px 25px rgba(103,232,249,0.2);
+        }
+
+        .option.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            border-radius: 50%;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .option-emoji {
+            font-size: 1.8rem;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .option-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: white;
+        }
+
+        .option-sublabel {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 2px;
+        }
+
+        /* Scale Legend */
+        .scale-legend {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            padding: 0 8px;
+        }
+
+        .scale-item {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.4);
+            transition: color 0.2s;
+        }
+
+        .scale-item.active {
+            color: var(--accent-1);
+            font-weight: 500;
+        }
+
+        /* Textarea */
+        .textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            color: white;
+            font-size: 0.95rem;
+            resize: vertical;
+            min-height: 90px;
+            margin-top: 10px;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .textarea::placeholder {
+            color: rgba(255,255,255,0.35);
+        }
+
+        .textarea:focus {
+            outline: none;
+            border-color: rgba(103,232,249,0.4);
+            background: rgba(255,255,255,0.06);
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, rgba(103,232,249,0.9), rgba(167,139,250,0.9));
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 8px 30px rgba(103,232,249,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(103,232,249,0.4);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+
+        .modal.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 40px 35px;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 360px;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+        }
+
+        .modal h2 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .modal-btn {
+            padding: 12px 28px;
+            background: linear-gradient(135deg, rgba(103,232,249,0.8), rgba(59,130,246,0.8));
+            border: none;
+            color: white;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(103,232,249,0.3);
+        }
+
+        /* Admin Panel */
+        .admin-trigger {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            z-index: 4000;
+        }
+
+        .results-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0f172a;
+            z-index: 5000;
+            overflow-y: auto;
+            padding: 30px;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .results-panel.show {
+            transform: translateX(0);
+        }
+
+        .close-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 5001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            background: rgba(255,255,255,0.1);
+            transform: rotate(90deg);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+            margin-top: 60px;
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .stat-card:hover {
+            background: var(--glass-hover);
+            transform: translateY(-2px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .table-wrap {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 20px;
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            color: white;
+            font-size: 0.8rem;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px 8px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        th {
+            color: var(--accent-1);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.03);
+        }
+
+        .badge-yes {
+            background: rgba(103,232,249,0.15);
+            color: var(--accent-1);
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border: 1px solid rgba(103,232,249,0.3);
+        }
+
+        .badge-no {
+            background: rgba(244,63,94,0.15);
+            color: #f43f5e;
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border: 1px solid rgba(244,63,94,0.3);
+        }
+
+        .export-btn {
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            border: none;
+            color: white;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16,185,129,0.3);
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 640px) {
+            .header h1 { font-size: 2rem; }
+            .card { padding: 20px; }
+            .options { grid-template-columns: repeat(2, 1fr); }
+            .q-text { font-size: 0.95rem; }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
+    
+        /* Animated Mesh Gradient Background */
+        .animated-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            background: linear-gradient(125deg, 
+                rgba(6,182,212,0.15) 0%, 
+                rgba(59,130,246,0.15) 25%, 
+                rgba(139,92,246,0.15) 50%, 
+                rgba(236,72,153,0.15) 75%, 
+                rgba(244,63,94,0.15) 100%);
+            background-size: 400% 400%;
+            animation: meshShift 20s ease infinite;
+            will-change: background-position;
+        }
+
+        .animated-mesh::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(103,232,249,0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(167,139,250,0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(249,168,212,0.3) 0%, transparent 40%);
+            animation: blobFloat 15s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .animated-mesh::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 60% 60%, rgba(59,130,246,0.3) 0%, transparent 45%),
+                radial-gradient(circle at 30% 30%, rgba(236,72,153,0.3) 0%, transparent 40%);
+            animation: blobFloat 18s ease-in-out infinite reverse;
+            will-change: transform;
+        }
+
+        @keyframes meshShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes blobFloat {
+            0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            33% { transform: translate(30px, -30px) scale(1.1) rotate(5deg); }
+            66% { transform: translate(-20px, 20px) scale(0.9) rotate(-5deg); }
+        }
+
+        /* Performance: Pause animation when tab is hidden */
+        @media (prefers-reduced-motion: reduce) {
+            .animated-mesh, .animated-mesh::before, .animated-mesh::after {
+                animation: none;
+            }
+        }
+
+        /* 1000 Random Floating Particles - Performance Optimized */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle-layer-1 {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow:
+                81vw 107vh 2px 1px rgba(103,232,249,0.42),
+                17vw 147vh 4px 1px rgba(167,139,250,0.34),
+                54vw 102vh 0px 1px rgba(249,168,212,0.41),
+                64vw 138vh 4px 1px rgba(59,130,246,0.40),
+                83vw 144vh 3px 3px rgba(236,72,153,0.41),
+                75vw 117vh 0px 4px rgba(244,63,94,0.68),
+                20vw 144vh 2px 2px rgba(103,232,249,0.44),
+                27vw 148vh 0px 2px rgba(167,139,250,0.35),
+                12vw 122vh 2px 4px rgba(249,168,212,0.60),
+                5vw 146vh 4px 2px rgba(59,130,246,0.36),
+                48vw 105vh 2px 3px rgba(236,72,153,0.71),
+                79vw 123vh 1px 3px rgba(244,63,94,0.65),
+                5vw 142vh 2px 1px rgba(103,232,249,0.79),
+                29vw 106vh 2px 2px rgba(167,139,250,0.53),
+                46vw 110vh 2px 2px rgba(249,168,212,0.40),
+                34vw 144vh 0px 3px rgba(59,130,246,0.60),
+                21vw 134vh 1px 3px rgba(236,72,153,0.38),
+                48vw 117vh 4px 3px rgba(244,63,94,0.41),
+                41vw 149vh 0px 4px rgba(103,232,249,0.41),
+                4vw 120vh 2px 2px rgba(167,139,250,0.33),
+                72vw 145vh 1px 2px rgba(249,168,212,0.63),
+                50vw 141vh 1px 2px rgba(59,130,246,0.43),
+                31vw 147vh 4px 3px rgba(236,72,153,0.43),
+                74vw 127vh 3px 3px rgba(244,63,94,0.48),
+                17vw 132vh 0px 2px rgba(103,232,249,0.68),
+                14vw 109vh 1px 3px rgba(167,139,250,0.70),
+                54vw 138vh 3px 1px rgba(249,168,212,0.49),
+                59vw 133vh 4px 2px rgba(59,130,246,0.73),
+                1vw 143vh 0px 3px rgba(236,72,153,0.64),
+                68vw 148vh 2px 2px rgba(244,63,94,0.36),
+                55vw 110vh 0px 2px rgba(103,232,249,0.78),
+                92vw 116vh 1px 3px rgba(167,139,250,0.55),
+                13vw 140vh 4px 2px rgba(249,168,212,0.60),
+                19vw 123vh 1px 4px rgba(59,130,246,0.57),
+                99vw 133vh 4px 1px rgba(236,72,153,0.46),
+                2vw 107vh 2px 2px rgba(244,63,94,0.42),
+                30vw 136vh 0px 1px rgba(103,232,249,0.67),
+                8vw 148vh 1px 3px rgba(167,139,250,0.36),
+                60vw 135vh 2px 1px rgba(249,168,212,0.56),
+                77vw 127vh 4px 1px rgba(59,130,246,0.68),
+                88vw 112vh 2px 3px rgba(236,72,153,0.50),
+                85vw 141vh 3px 2px rgba(244,63,94,0.75),
+                57vw 107vh 1px 1px rgba(103,232,249,0.33),
+                2vw 137vh 1px 3px rgba(167,139,250,0.59),
+                0vw 104vh 0px 3px rgba(249,168,212,0.41),
+                4vw 121vh 4px 1px rgba(59,130,246,0.42),
+                85vw 131vh 4px 1px rgba(236,72,153,0.37),
+                73vw 136vh 1px 2px rgba(244,63,94,0.69),
+                52vw 112vh 0px 1px rgba(103,232,249,0.63),
+                45vw 127vh 3px 2px rgba(167,139,250,0.73),
+                6vw 143vh 0px 3px rgba(249,168,212,0.33),
+                93vw 121vh 0px 4px rgba(59,130,246,0.42),
+                24vw 134vh 1px 2px rgba(236,72,153,0.51),
+                35vw 129vh 0px 1px rgba(244,63,94,0.52),
+                70vw 106vh 4px 1px rgba(103,232,249,0.72),
+                11vw 148vh 1px 4px rgba(167,139,250,0.38),
+                62vw 130vh 3px 1px rgba(249,168,212,0.75),
+                21vw 124vh 3px 1px rgba(59,130,246,0.43),
+                100vw 150vh 2px 2px rgba(236,72,153,0.51),
+                93vw 150vh 3px 3px rgba(244,63,94,0.38),
+                37vw 113vh 4px 1px rgba(103,232,249,0.67),
+                7vw 147vh 0px 2px rgba(167,139,250,0.33),
+                61vw 132vh 4px 4px rgba(249,168,212,0.38),
+                65vw 105vh 1px 4px rgba(59,130,246,0.33),
+                8vw 143vh 1px 4px rgba(236,72,153,0.50),
+                72vw 115vh 4px 3px rgba(244,63,94,0.32),
+                10vw 126vh 4px 3px rgba(103,232,249,0.58),
+                40vw 116vh 2px 1px rgba(167,139,250,0.42),
+                50vw 108vh 2px 3px rgba(249,168,212,0.53),
+                96vw 104vh 3px 1px rgba(59,130,246,0.61),
+                72vw 106vh 4px 1px rgba(236,72,153,0.41),
+                33vw 108vh 0px 2px rgba(244,63,94,0.74),
+                47vw 118vh 3px 1px rgba(103,232,249,0.72),
+                90vw 119vh 4px 3px rgba(167,139,250,0.30),
+                70vw 119vh 0px 3px rgba(249,168,212,0.77),
+                17vw 116vh 0px 1px rgba(59,130,246,0.67),
+                19vw 117vh 4px 2px rgba(236,72,153,0.41),
+                43vw 113vh 2px 3px rgba(244,63,94,0.55),
+                32vw 103vh 3px 1px rgba(103,232,249,0.71),
+                5vw 100vh 1px 2px rgba(167,139,250,0.62),
+                33vw 110vh 3px 3px rgba(249,168,212,0.58),
+                54vw 135vh 0px 1px rgba(59,130,246,0.34),
+                88vw 109vh 0px 3px rgba(236,72,153,0.72),
+                74vw 135vh 3px 1px rgba(244,63,94,0.36),
+                39vw 123vh 0px 4px rgba(103,232,249,0.75),
+                26vw 143vh 0px 1px rgba(167,139,250,0.48),
+                71vw 126vh 1px 3px rgba(249,168,212,0.76),
+                30vw 110vh 1px 4px rgba(59,130,246,0.74),
+                3vw 111vh 2px 3px rgba(236,72,153,0.69),
+                52vw 142vh 1px 4px rgba(244,63,94,0.43),
+                100vw 144vh 3px 1px rgba(103,232,249,0.74),
+                60vw 114vh 3px 1px rgba(167,139,250,0.47),
+                29vw 114vh 1px 1px rgba(249,168,212,0.50),
+                35vw 104vh 2px 4px rgba(59,130,246,0.48),
+                65vw 125vh 4px 3px rgba(236,72,153,0.47),
+                3vw 107vh 1px 2px rgba(244,63,94,0.59),
+                33vw 102vh 4px 1px rgba(103,232,249,0.52),
+                93vw 150vh 3px 2px rgba(167,139,250,0.60),
+                65vw 107vh 4px 2px rgba(249,168,212,0.40),
+                5vw 145vh 0px 2px rgba(59,130,246,0.56);
+            animation: riseLayer1 16s linear infinite;
+            animation-delay: -3s;
+            will-change: transform;
+        }
+        .particle-layer-2 {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow:
+                68vw 143vh 1px 3px rgba(103,232,249,0.48),
+                8vw 142vh 4px 2px rgba(167,139,250,0.46),
+                15vw 146vh 4px 2px rgba(249,168,212,0.45),
+                52vw 120vh 2px 2px rgba(59,130,246,0.58),
+                24vw 126vh 3px 3px rgba(236,72,153,0.64),
+                22vw 139vh 2px 3px rgba(244,63,94,0.50),
+                0vw 119vh 1px 2px rgba(103,232,249,0.51),
+                74vw 138vh 2px 3px rgba(167,139,250,0.53),
+                56vw 143vh 4px 1px rgba(249,168,212,0.54),
+                94vw 110vh 0px 3px rgba(59,130,246,0.44),
+                84vw 140vh 2px 3px rgba(236,72,153,0.35),
+                96vw 115vh 2px 3px rgba(244,63,94,0.41),
+                25vw 109vh 0px 1px rgba(103,232,249,0.42),
+                60vw 139vh 0px 4px rgba(167,139,250,0.53),
+                80vw 136vh 3px 1px rgba(249,168,212,0.55),
+                31vw 109vh 0px 3px rgba(59,130,246,0.75),
+                98vw 106vh 3px 4px rgba(236,72,153,0.41),
+                89vw 133vh 0px 2px rgba(244,63,94,0.58),
+                15vw 129vh 3px 1px rgba(103,232,249,0.63),
+                71vw 138vh 3px 2px rgba(167,139,250,0.61),
+                92vw 132vh 4px 2px rgba(249,168,212,0.52),
+                20vw 147vh 3px 4px rgba(59,130,246,0.53),
+                96vw 115vh 2px 4px rgba(236,72,153,0.68),
+                66vw 131vh 1px 3px rgba(244,63,94,0.44),
+                9vw 145vh 1px 2px rgba(103,232,249,0.44),
+                40vw 134vh 1px 1px rgba(167,139,250,0.38),
+                49vw 144vh 1px 1px rgba(249,168,212,0.33),
+                52vw 121vh 3px 3px rgba(59,130,246,0.51),
+                26vw 126vh 4px 2px rgba(236,72,153,0.77),
+                2vw 148vh 3px 3px rgba(244,63,94,0.54),
+                45vw 119vh 3px 4px rgba(103,232,249,0.73),
+                53vw 134vh 4px 3px rgba(167,139,250,0.70),
+                28vw 131vh 2px 1px rgba(249,168,212,0.52),
+                3vw 124vh 3px 2px rgba(59,130,246,0.66),
+                59vw 108vh 4px 3px rgba(236,72,153,0.31),
+                50vw 137vh 0px 3px rgba(244,63,94,0.34),
+                54vw 108vh 3px 4px rgba(103,232,249,0.39),
+                33vw 124vh 1px 2px rgba(167,139,250,0.53),
+                43vw 148vh 2px 2px rgba(249,168,212,0.68),
+                53vw 116vh 0px 4px rgba(59,130,246,0.54),
+                95vw 134vh 2px 1px rgba(236,72,153,0.41),
+                8vw 149vh 0px 3px rgba(244,63,94,0.68),
+                31vw 112vh 0px 4px rgba(103,232,249,0.61),
+                30vw 108vh 0px 2px rgba(167,139,250,0.58),
+                27vw 129vh 2px 3px rgba(249,168,212,0.68),
+                21vw 138vh 0px 3px rgba(59,130,246,0.69),
+                20vw 119vh 4px 1px rgba(236,72,153,0.31),
+                39vw 136vh 3px 3px rgba(244,63,94,0.50),
+                91vw 112vh 4px 1px rgba(103,232,249,0.65),
+                80vw 115vh 2px 1px rgba(167,139,250,0.73),
+                76vw 107vh 4px 4px rgba(249,168,212,0.69),
+                44vw 134vh 2px 2px rgba(59,130,246,0.33),
+                82vw 121vh 3px 1px rgba(236,72,153,0.71),
+                13vw 127vh 3px 2px rgba(244,63,94,0.65),
+                55vw 111vh 4px 3px rgba(103,232,249,0.78),
+                34vw 139vh 4px 4px rgba(167,139,250,0.69),
+                59vw 127vh 4px 4px rgba(249,168,212,0.43),
+                31vw 105vh 3px 2px rgba(59,130,246,0.42),
+                59vw 136vh 3px 3px rgba(236,72,153,0.47),
+                63vw 120vh 3px 1px rgba(244,63,94,0.41),
+                33vw 121vh 4px 2px rgba(103,232,249,0.65),
+                35vw 135vh 4px 1px rgba(167,139,250,0.77),
+                10vw 115vh 3px 3px rgba(249,168,212,0.54),
+                97vw 115vh 3px 3px rgba(59,130,246,0.62),
+                62vw 128vh 0px 4px rgba(236,72,153,0.35),
+                28vw 125vh 1px 3px rgba(244,63,94,0.45),
+                74vw 123vh 4px 2px rgba(103,232,249,0.57),
+                54vw 147vh 2px 3px rgba(167,139,250,0.48),
+                58vw 117vh 2px 2px rgba(249,168,212,0.42),
+                92vw 112vh 0px 2px rgba(59,130,246,0.67),
+                97vw 144vh 1px 1px rgba(236,72,153,0.41),
+                61vw 117vh 4px 3px rgba(244,63,94,0.79),
+                67vw 138vh 0px 2px rgba(103,232,249,0.72),
+                37vw 114vh 1px 2px rgba(167,139,250,0.45),
+                90vw 134vh 2px 1px rgba(249,168,212,0.32),
+                6vw 135vh 1px 2px rgba(59,130,246,0.62),
+                96vw 131vh 0px 1px rgba(236,72,153,0.59),
+                60vw 130vh 2px 2px rgba(244,63,94,0.39),
+                6vw 116vh 3px 4px rgba(103,232,249,0.36),
+                8vw 125vh 0px 2px rgba(167,139,250,0.59),
+                87vw 103vh 1px 1px rgba(249,168,212,0.71),
+                38vw 105vh 0px 1px rgba(59,130,246,0.58),
+                53vw 138vh 4px 3px rgba(236,72,153,0.41),
+                66vw 124vh 3px 2px rgba(244,63,94,0.45),
+                75vw 127vh 4px 2px rgba(103,232,249,0.61),
+                78vw 147vh 1px 1px rgba(167,139,250,0.61),
+                33vw 142vh 1px 1px rgba(249,168,212,0.42),
+                70vw 104vh 0px 1px rgba(59,130,246,0.50),
+                88vw 138vh 2px 2px rgba(236,72,153,0.32),
+                36vw 145vh 3px 2px rgba(244,63,94,0.34),
+                29vw 116vh 4px 4px rgba(103,232,249,0.63),
+                25vw 127vh 4px 1px rgba(167,139,250,0.41),
+                19vw 117vh 1px 4px rgba(249,168,212,0.34),
+                21vw 150vh 4px 2px rgba(59,130,246,0.67),
+                72vw 118vh 0px 2px rgba(236,72,153,0.53),
+                38vw 144vh 2px 2px rgba(244,63,94,0.55),
+                63vw 128vh 4px 1px rgba(103,232,249,0.32),
+                55vw 147vh 4px 2px rgba(167,139,250,0.43),
+                11vw 114vh 4px 3px rgba(249,168,212,0.59),
+                2vw 148vh 2px 3px rgba(59,130,246,0.59);
+            animation: riseLayer2 17s linear infinite;
+            animation-delay: -6s;
+            will-change: transform;
+        }
+        .particle-layer-3 {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow:
+                97vw 148vh 3px 1px rgba(103,232,249,0.56),
+                56vw 117vh 4px 1px rgba(167,139,250,0.52),
+                62vw 105vh 2px 2px rgba(249,168,212,0.50),
+                41vw 142vh 1px 1px rgba(59,130,246,0.46),
+                88vw 131vh 3px 2px rgba(236,72,153,0.71),
+                70vw 102vh 0px 2px rgba(244,63,94,0.46),
+                41vw 107vh 3px 4px rgba(103,232,249,0.73),
+                0vw 142vh 4px 4px rgba(167,139,250,0.53),
+                6vw 112vh 2px 3px rgba(249,168,212,0.61),
+                63vw 140vh 0px 2px rgba(59,130,246,0.40),
+                70vw 108vh 3px 2px rgba(236,72,153,0.74),
+                62vw 107vh 4px 1px rgba(244,63,94,0.70),
+                90vw 110vh 4px 2px rgba(103,232,249,0.31),
+                52vw 105vh 0px 1px rgba(167,139,250,0.53),
+                15vw 141vh 1px 4px rgba(249,168,212,0.55),
+                91vw 118vh 2px 3px rgba(59,130,246,0.51),
+                61vw 130vh 3px 1px rgba(236,72,153,0.58),
+                49vw 112vh 4px 3px rgba(244,63,94,0.67),
+                17vw 104vh 3px 2px rgba(103,232,249,0.47),
+                100vw 132vh 0px 2px rgba(167,139,250,0.44),
+                38vw 137vh 3px 3px rgba(249,168,212,0.73),
+                57vw 134vh 2px 2px rgba(59,130,246,0.47),
+                97vw 134vh 3px 2px rgba(236,72,153,0.77),
+                24vw 144vh 4px 1px rgba(244,63,94,0.49),
+                99vw 126vh 2px 1px rgba(103,232,249,0.67),
+                90vw 124vh 1px 2px rgba(167,139,250,0.55),
+                4vw 108vh 4px 3px rgba(249,168,212,0.47),
+                12vw 128vh 4px 1px rgba(59,130,246,0.76),
+                1vw 146vh 3px 1px rgba(236,72,153,0.74),
+                19vw 104vh 2px 2px rgba(244,63,94,0.47),
+                88vw 125vh 0px 3px rgba(103,232,249,0.73),
+                86vw 134vh 2px 2px rgba(167,139,250,0.61),
+                97vw 131vh 4px 4px rgba(249,168,212,0.32),
+                8vw 115vh 2px 3px rgba(59,130,246,0.80),
+                95vw 105vh 0px 2px rgba(236,72,153,0.68),
+                90vw 106vh 1px 2px rgba(244,63,94,0.65),
+                3vw 102vh 0px 2px rgba(103,232,249,0.45),
+                47vw 127vh 1px 1px rgba(167,139,250,0.57),
+                72vw 143vh 1px 4px rgba(249,168,212,0.38),
+                10vw 139vh 3px 4px rgba(59,130,246,0.61),
+                30vw 131vh 1px 3px rgba(236,72,153,0.42),
+                81vw 116vh 2px 2px rgba(244,63,94,0.63),
+                59vw 118vh 4px 3px rgba(103,232,249,0.38),
+                56vw 122vh 2px 3px rgba(167,139,250,0.62),
+                54vw 144vh 3px 2px rgba(249,168,212,0.72),
+                25vw 124vh 3px 4px rgba(59,130,246,0.35),
+                48vw 136vh 4px 2px rgba(236,72,153,0.45),
+                89vw 118vh 3px 1px rgba(244,63,94,0.44),
+                72vw 143vh 0px 4px rgba(103,232,249,0.76),
+                95vw 131vh 2px 4px rgba(167,139,250,0.69),
+                29vw 138vh 2px 4px rgba(249,168,212,0.41),
+                24vw 139vh 1px 2px rgba(59,130,246,0.61),
+                80vw 141vh 2px 1px rgba(236,72,153,0.69),
+                4vw 137vh 1px 2px rgba(244,63,94,0.35),
+                37vw 120vh 3px 3px rgba(103,232,249,0.39),
+                16vw 150vh 2px 3px rgba(167,139,250,0.57),
+                34vw 110vh 3px 2px rgba(249,168,212,0.78),
+                37vw 147vh 2px 4px rgba(59,130,246,0.70),
+                59vw 104vh 1px 1px rgba(236,72,153,0.73),
+                92vw 143vh 4px 2px rgba(244,63,94,0.48),
+                50vw 100vh 4px 2px rgba(103,232,249,0.36),
+                47vw 143vh 2px 3px rgba(167,139,250,0.59),
+                81vw 123vh 1px 1px rgba(249,168,212,0.54),
+                79vw 135vh 4px 2px rgba(59,130,246,0.41),
+                8vw 140vh 3px 4px rgba(236,72,153,0.75),
+                38vw 141vh 0px 2px rgba(244,63,94,0.37),
+                4vw 119vh 0px 2px rgba(103,232,249,0.35),
+                68vw 108vh 3px 2px rgba(167,139,250,0.49),
+                95vw 144vh 3px 3px rgba(249,168,212,0.59),
+                93vw 109vh 0px 2px rgba(59,130,246,0.72),
+                78vw 126vh 0px 2px rgba(236,72,153,0.65),
+                27vw 128vh 1px 2px rgba(244,63,94,0.73),
+                12vw 143vh 4px 2px rgba(103,232,249,0.75),
+                82vw 122vh 3px 1px rgba(167,139,250,0.44),
+                15vw 129vh 1px 1px rgba(249,168,212,0.62),
+                76vw 101vh 2px 1px rgba(59,130,246,0.42),
+                16vw 150vh 1px 3px rgba(236,72,153,0.33),
+                97vw 135vh 4px 1px rgba(244,63,94,0.41),
+                29vw 121vh 1px 4px rgba(103,232,249,0.69),
+                76vw 100vh 1px 2px rgba(167,139,250,0.79),
+                69vw 116vh 1px 4px rgba(249,168,212,0.35),
+                3vw 108vh 2px 1px rgba(59,130,246,0.69),
+                30vw 137vh 0px 2px rgba(236,72,153,0.39),
+                6vw 108vh 3px 3px rgba(244,63,94,0.56),
+                95vw 104vh 3px 2px rgba(103,232,249,0.69),
+                65vw 137vh 3px 1px rgba(167,139,250,0.55),
+                78vw 102vh 4px 3px rgba(249,168,212,0.45),
+                82vw 101vh 3px 1px rgba(59,130,246,0.72),
+                54vw 143vh 3px 1px rgba(236,72,153,0.66),
+                56vw 104vh 2px 1px rgba(244,63,94,0.60),
+                8vw 108vh 4px 2px rgba(103,232,249,0.62),
+                70vw 145vh 3px 2px rgba(167,139,250,0.80),
+                67vw 118vh 4px 2px rgba(249,168,212,0.60),
+                12vw 150vh 0px 3px rgba(59,130,246,0.73),
+                83vw 149vh 1px 3px rgba(236,72,153,0.52),
+                29vw 126vh 3px 2px rgba(244,63,94,0.50),
+                93vw 106vh 3px 2px rgba(103,232,249,0.46),
+                32vw 123vh 3px 1px rgba(167,139,250,0.33),
+                10vw 105vh 0px 2px rgba(249,168,212,0.67),
+                47vw 108vh 0px 3px rgba(59,130,246,0.59);
+            animation: riseLayer3 18s linear infinite;
+            animation-delay: -9s;
+            will-change: transform;
+        }
+        .particle-layer-4 {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow:
+                71vw 135vh 0px 2px rgba(103,232,249,0.51),
+                85vw 148vh 0px 2px rgba(167,139,250,0.78),
+                76vw 119vh 0px 2px rgba(249,168,212,0.59),
+                27vw 109vh 3px 3px rgba(59,130,246,0.41),
+                13vw 122vh 4px 4px rgba(236,72,153,0.48),
+                97vw 117vh 1px 3px rgba(244,63,94,0.70),
+                71vw 149vh 4px 4px rgba(103,232,249,0.61),
+                82vw 135vh 4px 1px rgba(167,139,250,0.76),
+                88vw 117vh 1px 1px rgba(249,168,212,0.44),
+                97vw 119vh 2px 2px rgba(59,130,246,0.30),
+                18vw 136vh 3px 3px rgba(236,72,153,0.33),
+                94vw 140vh 0px 1px rgba(244,63,94,0.67),
+                27vw 124vh 3px 2px rgba(103,232,249,0.47),
+                47vw 119vh 2px 3px rgba(167,139,250,0.69),
+                72vw 138vh 0px 1px rgba(249,168,212,0.38),
+                96vw 139vh 0px 1px rgba(59,130,246,0.44),
+                84vw 127vh 4px 2px rgba(236,72,153,0.52),
+                34vw 113vh 4px 4px rgba(244,63,94,0.36),
+                55vw 107vh 4px 2px rgba(103,232,249,0.54),
+                85vw 119vh 1px 1px rgba(167,139,250,0.50),
+                76vw 103vh 1px 1px rgba(249,168,212,0.45),
+                27vw 149vh 2px 1px rgba(59,130,246,0.44),
+                15vw 100vh 3px 2px rgba(236,72,153,0.39),
+                48vw 134vh 1px 3px rgba(244,63,94,0.55),
+                85vw 122vh 3px 1px rgba(103,232,249,0.73),
+                5vw 127vh 3px 1px rgba(167,139,250,0.76),
+                40vw 136vh 4px 2px rgba(249,168,212,0.50),
+                81vw 126vh 0px 2px rgba(59,130,246,0.50),
+                41vw 110vh 4px 4px rgba(236,72,153,0.53),
+                88vw 123vh 3px 1px rgba(244,63,94,0.72),
+                31vw 127vh 3px 3px rgba(103,232,249,0.56),
+                50vw 119vh 2px 3px rgba(167,139,250,0.41),
+                99vw 110vh 4px 1px rgba(249,168,212,0.62),
+                67vw 132vh 2px 1px rgba(59,130,246,0.48),
+                82vw 109vh 0px 1px rgba(236,72,153,0.37),
+                25vw 111vh 1px 3px rgba(244,63,94,0.68),
+                83vw 104vh 3px 1px rgba(103,232,249,0.53),
+                72vw 148vh 3px 3px rgba(167,139,250,0.64),
+                72vw 141vh 4px 3px rgba(249,168,212,0.46),
+                80vw 120vh 3px 1px rgba(59,130,246,0.33),
+                56vw 140vh 2px 2px rgba(236,72,153,0.60),
+                45vw 132vh 2px 1px rgba(244,63,94,0.53),
+                4vw 103vh 2px 2px rgba(103,232,249,0.34),
+                11vw 139vh 4px 3px rgba(167,139,250,0.49),
+                74vw 135vh 0px 4px rgba(249,168,212,0.52),
+                73vw 141vh 2px 1px rgba(59,130,246,0.60),
+                64vw 109vh 3px 1px rgba(236,72,153,0.35),
+                43vw 145vh 4px 1px rgba(244,63,94,0.62),
+                5vw 115vh 3px 3px rgba(103,232,249,0.80),
+                67vw 133vh 1px 3px rgba(167,139,250,0.48),
+                36vw 124vh 2px 2px rgba(249,168,212,0.64),
+                6vw 150vh 2px 3px rgba(59,130,246,0.33),
+                12vw 135vh 3px 3px rgba(236,72,153,0.44),
+                92vw 142vh 1px 3px rgba(244,63,94,0.47),
+                74vw 142vh 2px 1px rgba(103,232,249,0.46),
+                83vw 144vh 3px 3px rgba(167,139,250,0.36),
+                90vw 105vh 4px 2px rgba(249,168,212,0.49),
+                42vw 108vh 4px 3px rgba(59,130,246,0.35),
+                85vw 127vh 2px 3px rgba(236,72,153,0.31),
+                39vw 111vh 2px 1px rgba(244,63,94,0.77),
+                62vw 112vh 1px 1px rgba(103,232,249,0.38),
+                37vw 150vh 4px 1px rgba(167,139,250,0.69),
+                94vw 133vh 2px 1px rgba(249,168,212,0.74),
+                79vw 108vh 3px 3px rgba(59,130,246,0.38),
+                23vw 144vh 4px 4px rgba(236,72,153,0.70),
+                21vw 146vh 0px 2px rgba(244,63,94,0.51),
+                86vw 146vh 3px 1px rgba(103,232,249,0.61),
+                96vw 147vh 3px 4px rgba(167,139,250,0.42),
+                30vw 119vh 3px 4px rgba(249,168,212,0.75),
+                24vw 123vh 4px 3px rgba(59,130,246,0.79),
+                59vw 149vh 3px 2px rgba(236,72,153,0.55),
+                53vw 110vh 1px 4px rgba(244,63,94,0.70),
+                17vw 116vh 3px 1px rgba(103,232,249,0.74),
+                70vw 106vh 4px 3px rgba(167,139,250,0.73),
+                36vw 105vh 1px 4px rgba(249,168,212,0.44),
+                65vw 109vh 3px 4px rgba(59,130,246,0.35),
+                28vw 128vh 0px 2px rgba(236,72,153,0.51),
+                50vw 132vh 1px 2px rgba(244,63,94,0.49),
+                10vw 123vh 0px 1px rgba(103,232,249,0.46),
+                12vw 145vh 2px 3px rgba(167,139,250,0.70),
+                17vw 102vh 3px 2px rgba(249,168,212,0.65),
+                17vw 148vh 3px 3px rgba(59,130,246,0.52),
+                0vw 105vh 2px 1px rgba(236,72,153,0.41),
+                19vw 135vh 4px 3px rgba(244,63,94,0.56),
+                14vw 149vh 1px 2px rgba(103,232,249,0.45),
+                6vw 115vh 4px 2px rgba(167,139,250,0.53),
+                14vw 131vh 4px 3px rgba(249,168,212,0.31),
+                65vw 136vh 1px 1px rgba(59,130,246,0.45),
+                0vw 139vh 1px 2px rgba(236,72,153,0.59),
+                23vw 142vh 0px 3px rgba(244,63,94,0.56),
+                46vw 104vh 4px 3px rgba(103,232,249,0.55),
+                64vw 135vh 3px 1px rgba(167,139,250,0.74),
+                5vw 140vh 2px 2px rgba(249,168,212,0.43),
+                2vw 122vh 0px 4px rgba(59,130,246,0.47),
+                93vw 142vh 0px 3px rgba(236,72,153,0.69),
+                94vw 148vh 1px 2px rgba(244,63,94,0.32),
+                69vw 121vh 1px 4px rgba(103,232,249,0.72),
+                87vw 129vh 3px 3px rgba(167,139,250,0.62),
+                17vw 104vh 3px 3px rgba(249,168,212,0.32),
+                25vw 102vh 1px 4px rgba(59,130,246,0.74);
+            animation: riseLayer4 19s linear infinite;
+            animation-delay: -12s;
+            will-change: transform;
+        }
+        .particle-layer-5 {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow:
+                40vw 119vh 3px 3px rgba(103,232,249,0.79),
+                69vw 130vh 0px 2px rgba(167,139,250,0.68),
+                24vw 118vh 0px 2px rgba(249,168,212,0.73),
+                42vw 117vh 2px 1px rgba(59,130,246,0.52),
+                51vw 147vh 3px 2px rgba(236,72,153,0.47),
+                23vw 131vh 3px 3px rgba(244,63,94,0.48),
+                66vw 117vh 0px 4px rgba(103,232,249,0.66),
+                10vw 127vh 1px 3px rgba(167,139,250,0.57),
+                41vw 106vh 2px 1px rgba(249,168,212,0.63),
+                39vw 128vh 3px 3px rgba(59,130,246,0.38),
+                56vw 122vh 0px 2px rgba(236,72,153,0.66),
+                45vw 139vh 2px 2px rgba(244,63,94,0.62),
+                7vw 104vh 3px 3px rgba(103,232,249,0.48),
+                95vw 143vh 0px 1px rgba(167,139,250,0.37),
+                77vw 143vh 3px 4px rgba(249,168,212,0.32),
+                8vw 115vh 2px 4px rgba(59,130,246,0.48),
+                72vw 102vh 1px 3px rgba(236,72,153,0.64),
+                47vw 123vh 0px 2px rgba(244,63,94,0.59),
+                67vw 123vh 2px 2px rgba(103,232,249,0.62),
+                31vw 107vh 1px 1px rgba(167,139,250,0.55),
+                49vw 135vh 2px 1px rgba(249,168,212,0.69),
+                90vw 128vh 4px 1px rgba(59,130,246,0.44),
+                62vw 112vh 1px 1px rgba(236,72,153,0.73),
+                57vw 111vh 3px 3px rgba(244,63,94,0.80),
+                87vw 120vh 2px 3px rgba(103,232,249,0.65),
+                70vw 134vh 2px 2px rgba(167,139,250,0.73),
+                91vw 145vh 1px 3px rgba(249,168,212,0.70),
+                65vw 114vh 1px 1px rgba(59,130,246,0.70),
+                30vw 150vh 0px 2px rgba(236,72,153,0.48),
+                73vw 123vh 4px 2px rgba(244,63,94,0.36),
+                11vw 104vh 3px 2px rgba(103,232,249,0.80),
+                92vw 130vh 3px 3px rgba(167,139,250,0.68),
+                73vw 104vh 2px 1px rgba(249,168,212,0.62),
+                57vw 129vh 4px 3px rgba(59,130,246,0.47),
+                99vw 135vh 4px 3px rgba(236,72,153,0.39),
+                16vw 127vh 0px 3px rgba(244,63,94,0.72),
+                66vw 109vh 1px 2px rgba(103,232,249,0.38),
+                90vw 114vh 4px 2px rgba(167,139,250,0.75),
+                10vw 116vh 4px 1px rgba(249,168,212,0.44),
+                80vw 119vh 4px 3px rgba(59,130,246,0.35),
+                82vw 110vh 4px 3px rgba(236,72,153,0.38),
+                84vw 139vh 4px 3px rgba(244,63,94,0.47),
+                72vw 102vh 0px 4px rgba(103,232,249,0.34),
+                82vw 149vh 2px 3px rgba(167,139,250,0.63),
+                98vw 136vh 4px 2px rgba(249,168,212,0.62),
+                63vw 140vh 2px 3px rgba(59,130,246,0.62),
+                38vw 130vh 3px 1px rgba(236,72,153,0.45),
+                9vw 144vh 1px 1px rgba(244,63,94,0.52),
+                61vw 129vh 2px 1px rgba(103,232,249,0.60),
+                40vw 145vh 2px 2px rgba(167,139,250,0.79),
+                16vw 148vh 4px 2px rgba(249,168,212,0.58),
+                40vw 115vh 0px 2px rgba(59,130,246,0.43),
+                31vw 109vh 0px 1px rgba(236,72,153,0.45),
+                49vw 139vh 1px 2px rgba(244,63,94,0.78),
+                20vw 120vh 2px 3px rgba(103,232,249,0.39),
+                20vw 131vh 3px 3px rgba(167,139,250,0.55),
+                39vw 131vh 0px 1px rgba(249,168,212,0.77),
+                64vw 129vh 1px 1px rgba(59,130,246,0.59),
+                6vw 103vh 3px 2px rgba(236,72,153,0.60),
+                83vw 143vh 2px 2px rgba(244,63,94,0.57),
+                13vw 127vh 2px 1px rgba(103,232,249,0.66),
+                97vw 125vh 0px 2px rgba(167,139,250,0.50),
+                72vw 135vh 2px 1px rgba(249,168,212,0.58),
+                9vw 124vh 3px 3px rgba(59,130,246,0.68),
+                35vw 139vh 4px 3px rgba(236,72,153,0.36),
+                12vw 125vh 2px 2px rgba(244,63,94,0.58),
+                46vw 148vh 1px 1px rgba(103,232,249,0.60),
+                51vw 132vh 0px 1px rgba(167,139,250,0.32),
+                91vw 121vh 3px 4px rgba(249,168,212,0.56),
+                19vw 138vh 1px 3px rgba(59,130,246,0.46),
+                78vw 120vh 3px 1px rgba(236,72,153,0.80),
+                94vw 119vh 2px 3px rgba(244,63,94,0.55),
+                65vw 134vh 4px 2px rgba(103,232,249,0.45),
+                2vw 123vh 0px 2px rgba(167,139,250,0.79),
+                74vw 119vh 0px 4px rgba(249,168,212,0.60),
+                33vw 141vh 4px 4px rgba(59,130,246,0.59),
+                92vw 103vh 3px 3px rgba(236,72,153,0.39),
+                80vw 146vh 3px 3px rgba(244,63,94,0.37),
+                87vw 115vh 4px 1px rgba(103,232,249,0.77),
+                14vw 112vh 3px 1px rgba(167,139,250,0.46),
+                19vw 126vh 1px 3px rgba(249,168,212,0.51),
+                99vw 139vh 0px 2px rgba(59,130,246,0.65),
+                66vw 113vh 2px 3px rgba(236,72,153,0.80),
+                61vw 133vh 2px 2px rgba(244,63,94,0.78),
+                58vw 134vh 4px 2px rgba(103,232,249,0.48),
+                98vw 146vh 2px 3px rgba(167,139,250,0.61),
+                24vw 115vh 4px 2px rgba(249,168,212,0.45),
+                38vw 149vh 1px 2px rgba(59,130,246,0.65),
+                62vw 120vh 2px 2px rgba(236,72,153,0.58),
+                92vw 117vh 0px 2px rgba(244,63,94,0.59),
+                69vw 124vh 2px 2px rgba(103,232,249,0.78),
+                18vw 118vh 2px 1px rgba(167,139,250,0.78),
+                10vw 122vh 2px 2px rgba(249,168,212,0.67),
+                27vw 112vh 4px 4px rgba(59,130,246,0.44),
+                71vw 144vh 1px 2px rgba(236,72,153,0.35),
+                94vw 137vh 1px 1px rgba(244,63,94,0.33),
+                67vw 114vh 1px 3px rgba(103,232,249,0.33),
+                52vw 121vh 3px 3px rgba(167,139,250,0.35),
+                98vw 108vh 4px 1px rgba(249,168,212,0.79),
+                20vw 126vh 3px 3px rgba(59,130,246,0.54);
+            animation: riseLayer5 20s linear infinite;
+            animation-delay: -15s;
+            will-change: transform;
+        }
+        .particle-layer-6 {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow:
+                25vw 148vh 2px 2px rgba(103,232,249,0.44),
+                7vw 149vh 4px 1px rgba(167,139,250,0.42),
+                94vw 146vh 0px 4px rgba(249,168,212,0.76),
+                22vw 126vh 1px 4px rgba(59,130,246,0.77),
+                4vw 125vh 3px 4px rgba(236,72,153,0.39),
+                95vw 118vh 0px 1px rgba(244,63,94,0.45),
+                77vw 106vh 2px 2px rgba(103,232,249,0.53),
+                82vw 134vh 3px 3px rgba(167,139,250,0.74),
+                17vw 132vh 2px 2px rgba(249,168,212,0.40),
+                14vw 121vh 3px 1px rgba(59,130,246,0.62),
+                91vw 111vh 2px 1px rgba(236,72,153,0.70),
+                72vw 143vh 1px 4px rgba(244,63,94,0.39),
+                81vw 125vh 3px 4px rgba(103,232,249,0.56),
+                11vw 125vh 0px 3px rgba(167,139,250,0.39),
+                17vw 130vh 1px 2px rgba(249,168,212,0.30),
+                49vw 115vh 2px 2px rgba(59,130,246,0.78),
+                38vw 137vh 4px 3px rgba(236,72,153,0.31),
+                83vw 123vh 1px 3px rgba(244,63,94,0.33),
+                15vw 129vh 1px 2px rgba(103,232,249,0.50),
+                64vw 145vh 2px 4px rgba(167,139,250,0.65),
+                81vw 118vh 4px 2px rgba(249,168,212,0.41),
+                17vw 130vh 3px 1px rgba(59,130,246,0.67),
+                77vw 123vh 4px 2px rgba(236,72,153,0.76),
+                96vw 134vh 1px 4px rgba(244,63,94,0.68),
+                87vw 148vh 0px 3px rgba(103,232,249,0.56),
+                67vw 145vh 0px 2px rgba(167,139,250,0.76),
+                14vw 103vh 4px 4px rgba(249,168,212,0.75),
+                25vw 136vh 1px 3px rgba(59,130,246,0.38),
+                66vw 128vh 1px 1px rgba(236,72,153,0.66),
+                62vw 105vh 3px 3px rgba(244,63,94,0.70),
+                58vw 108vh 3px 3px rgba(103,232,249,0.53),
+                7vw 135vh 2px 2px rgba(167,139,250,0.66),
+                50vw 116vh 0px 4px rgba(249,168,212,0.67),
+                74vw 104vh 3px 1px rgba(59,130,246,0.47),
+                8vw 134vh 0px 1px rgba(236,72,153,0.79),
+                60vw 102vh 3px 2px rgba(244,63,94,0.39),
+                17vw 149vh 3px 3px rgba(103,232,249,0.49),
+                48vw 128vh 3px 4px rgba(167,139,250,0.49),
+                87vw 142vh 4px 4px rgba(249,168,212,0.37),
+                44vw 107vh 4px 1px rgba(59,130,246,0.50),
+                16vw 146vh 0px 1px rgba(236,72,153,0.68),
+                38vw 129vh 4px 3px rgba(244,63,94,0.51),
+                48vw 114vh 3px 1px rgba(103,232,249,0.47),
+                35vw 112vh 0px 3px rgba(167,139,250,0.32),
+                84vw 126vh 0px 3px rgba(249,168,212,0.42),
+                8vw 106vh 0px 3px rgba(59,130,246,0.52),
+                86vw 145vh 0px 4px rgba(236,72,153,0.42),
+                5vw 125vh 1px 2px rgba(244,63,94,0.57),
+                96vw 149vh 1px 1px rgba(103,232,249,0.55),
+                37vw 114vh 4px 4px rgba(167,139,250,0.46),
+                76vw 149vh 2px 3px rgba(249,168,212,0.42),
+                18vw 142vh 1px 3px rgba(59,130,246,0.51),
+                35vw 103vh 4px 3px rgba(236,72,153,0.74),
+                22vw 140vh 3px 3px rgba(244,63,94,0.58),
+                6vw 122vh 3px 3px rgba(103,232,249,0.69),
+                40vw 144vh 3px 2px rgba(167,139,250,0.37),
+                48vw 111vh 4px 4px rgba(249,168,212,0.54),
+                28vw 119vh 1px 4px rgba(59,130,246,0.70),
+                7vw 135vh 3px 2px rgba(236,72,153,0.58),
+                17vw 124vh 2px 1px rgba(244,63,94,0.40),
+                82vw 105vh 2px 2px rgba(103,232,249,0.35),
+                92vw 112vh 2px 1px rgba(167,139,250,0.49),
+                77vw 138vh 0px 1px rgba(249,168,212,0.39),
+                97vw 137vh 4px 3px rgba(59,130,246,0.41),
+                26vw 121vh 0px 2px rgba(236,72,153,0.41),
+                24vw 147vh 3px 1px rgba(244,63,94,0.76),
+                89vw 138vh 1px 3px rgba(103,232,249,0.50),
+                30vw 135vh 2px 2px rgba(167,139,250,0.49),
+                68vw 141vh 2px 2px rgba(249,168,212,0.43),
+                65vw 131vh 0px 2px rgba(59,130,246,0.70),
+                92vw 130vh 2px 4px rgba(236,72,153,0.76),
+                47vw 120vh 0px 2px rgba(244,63,94,0.58),
+                28vw 147vh 0px 1px rgba(103,232,249,0.43),
+                74vw 137vh 3px 3px rgba(167,139,250,0.45),
+                25vw 121vh 3px 1px rgba(249,168,212,0.58),
+                31vw 131vh 2px 3px rgba(59,130,246,0.43),
+                62vw 146vh 3px 3px rgba(236,72,153,0.53),
+                93vw 150vh 1px 2px rgba(244,63,94,0.37),
+                69vw 131vh 4px 1px rgba(103,232,249,0.80),
+                7vw 133vh 0px 1px rgba(167,139,250,0.77),
+                85vw 103vh 0px 4px rgba(249,168,212,0.51),
+                80vw 114vh 1px 1px rgba(59,130,246,0.30),
+                64vw 129vh 0px 2px rgba(236,72,153,0.61),
+                85vw 139vh 3px 2px rgba(244,63,94,0.31),
+                68vw 135vh 0px 2px rgba(103,232,249,0.31),
+                92vw 117vh 2px 3px rgba(167,139,250,0.31),
+                89vw 143vh 1px 2px rgba(249,168,212,0.35),
+                12vw 133vh 1px 1px rgba(59,130,246,0.40),
+                67vw 116vh 2px 4px rgba(236,72,153,0.43),
+                50vw 105vh 3px 2px rgba(244,63,94,0.53),
+                31vw 144vh 2px 1px rgba(103,232,249,0.64),
+                10vw 141vh 0px 4px rgba(167,139,250,0.35),
+                48vw 124vh 3px 3px rgba(249,168,212,0.33),
+                1vw 144vh 0px 1px rgba(59,130,246,0.55),
+                55vw 141vh 2px 4px rgba(236,72,153,0.58),
+                12vw 133vh 1px 1px rgba(244,63,94,0.41),
+                88vw 136vh 2px 2px rgba(103,232,249,0.32),
+                9vw 143vh 4px 2px rgba(167,139,250,0.58),
+                4vw 111vh 2px 4px rgba(249,168,212,0.31),
+                26vw 137vh 3px 1px rgba(59,130,246,0.76);
+            animation: riseLayer6 21s linear infinite;
+            animation-delay: -18s;
+            will-change: transform;
+        }
+        .particle-layer-7 {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow:
+                38vw 110vh 1px 3px rgba(103,232,249,0.58),
+                49vw 143vh 2px 3px rgba(167,139,250,0.49),
+                94vw 108vh 0px 4px rgba(249,168,212,0.55),
+                44vw 103vh 3px 1px rgba(59,130,246,0.42),
+                9vw 121vh 4px 3px rgba(236,72,153,0.78),
+                50vw 149vh 0px 2px rgba(244,63,94,0.62),
+                100vw 128vh 1px 2px rgba(103,232,249,0.48),
+                48vw 127vh 4px 1px rgba(167,139,250,0.63),
+                10vw 149vh 2px 3px rgba(249,168,212,0.70),
+                91vw 104vh 2px 1px rgba(59,130,246,0.38),
+                91vw 150vh 1px 3px rgba(236,72,153,0.67),
+                40vw 123vh 0px 1px rgba(244,63,94,0.30),
+                39vw 128vh 2px 2px rgba(103,232,249,0.35),
+                11vw 111vh 3px 2px rgba(167,139,250,0.58),
+                65vw 126vh 0px 1px rgba(249,168,212,0.34),
+                70vw 105vh 4px 3px rgba(59,130,246,0.69),
+                49vw 100vh 3px 2px rgba(236,72,153,0.49),
+                10vw 146vh 1px 3px rgba(244,63,94,0.59),
+                21vw 143vh 1px 2px rgba(103,232,249,0.37),
+                38vw 117vh 1px 2px rgba(167,139,250,0.33),
+                55vw 117vh 2px 2px rgba(249,168,212,0.54),
+                9vw 123vh 1px 2px rgba(59,130,246,0.66),
+                63vw 138vh 1px 3px rgba(236,72,153,0.53),
+                17vw 119vh 3px 1px rgba(244,63,94,0.47),
+                79vw 124vh 2px 4px rgba(103,232,249,0.52),
+                55vw 141vh 1px 3px rgba(167,139,250,0.45),
+                77vw 144vh 3px 1px rgba(249,168,212,0.46),
+                50vw 120vh 3px 2px rgba(59,130,246,0.78),
+                100vw 115vh 3px 2px rgba(236,72,153,0.44),
+                100vw 125vh 0px 2px rgba(244,63,94,0.77),
+                25vw 137vh 1px 3px rgba(103,232,249,0.64),
+                70vw 101vh 3px 3px rgba(167,139,250,0.77),
+                26vw 128vh 2px 4px rgba(249,168,212,0.72),
+                8vw 150vh 3px 4px rgba(59,130,246,0.64),
+                17vw 140vh 1px 2px rgba(236,72,153,0.43),
+                19vw 145vh 3px 2px rgba(244,63,94,0.34),
+                76vw 130vh 3px 3px rgba(103,232,249,0.57),
+                88vw 126vh 0px 3px rgba(167,139,250,0.70),
+                46vw 144vh 4px 4px rgba(249,168,212,0.60),
+                10vw 106vh 1px 4px rgba(59,130,246,0.63),
+                45vw 110vh 4px 3px rgba(236,72,153,0.32),
+                82vw 143vh 3px 3px rgba(244,63,94,0.78),
+                42vw 150vh 0px 2px rgba(103,232,249,0.31),
+                33vw 114vh 4px 3px rgba(167,139,250,0.58),
+                88vw 136vh 3px 1px rgba(249,168,212,0.49),
+                59vw 149vh 4px 3px rgba(59,130,246,0.65),
+                19vw 122vh 3px 1px rgba(236,72,153,0.35),
+                53vw 105vh 1px 1px rgba(244,63,94,0.47),
+                43vw 129vh 1px 4px rgba(103,232,249,0.56),
+                44vw 130vh 3px 1px rgba(167,139,250,0.66),
+                57vw 120vh 2px 1px rgba(249,168,212,0.32),
+                90vw 107vh 2px 1px rgba(59,130,246,0.62),
+                86vw 110vh 1px 3px rgba(236,72,153,0.56),
+                70vw 110vh 4px 2px rgba(244,63,94,0.51),
+                59vw 114vh 3px 4px rgba(103,232,249,0.61),
+                23vw 140vh 3px 3px rgba(167,139,250,0.50),
+                94vw 139vh 3px 1px rgba(249,168,212,0.60),
+                49vw 100vh 1px 3px rgba(59,130,246,0.40),
+                96vw 145vh 0px 4px rgba(236,72,153,0.59),
+                68vw 111vh 2px 2px rgba(244,63,94,0.40),
+                14vw 116vh 3px 3px rgba(103,232,249,0.56),
+                81vw 120vh 3px 3px rgba(167,139,250,0.61),
+                75vw 107vh 2px 2px rgba(249,168,212,0.72),
+                79vw 111vh 2px 4px rgba(59,130,246,0.76),
+                75vw 105vh 1px 3px rgba(236,72,153,0.46),
+                30vw 119vh 1px 1px rgba(244,63,94,0.49),
+                18vw 132vh 3px 2px rgba(103,232,249,0.60),
+                73vw 124vh 1px 2px rgba(167,139,250,0.54),
+                68vw 144vh 1px 3px rgba(249,168,212,0.58),
+                62vw 118vh 1px 1px rgba(59,130,246,0.46),
+                57vw 139vh 2px 1px rgba(236,72,153,0.78),
+                62vw 108vh 3px 1px rgba(244,63,94,0.78),
+                64vw 141vh 3px 2px rgba(103,232,249,0.64),
+                53vw 145vh 3px 4px rgba(167,139,250,0.54),
+                10vw 136vh 1px 1px rgba(249,168,212,0.45),
+                35vw 114vh 2px 3px rgba(59,130,246,0.38),
+                58vw 136vh 3px 3px rgba(236,72,153,0.57),
+                14vw 136vh 2px 1px rgba(244,63,94,0.69),
+                46vw 134vh 0px 4px rgba(103,232,249,0.68),
+                56vw 134vh 3px 1px rgba(167,139,250,0.35),
+                83vw 148vh 2px 1px rgba(249,168,212,0.74),
+                4vw 128vh 2px 2px rgba(59,130,246,0.73),
+                11vw 128vh 0px 4px rgba(236,72,153,0.69),
+                30vw 113vh 4px 4px rgba(244,63,94,0.64),
+                90vw 139vh 3px 3px rgba(103,232,249,0.38),
+                17vw 150vh 1px 1px rgba(167,139,250,0.70),
+                72vw 122vh 2px 3px rgba(249,168,212,0.60),
+                21vw 120vh 2px 3px rgba(59,130,246,0.44),
+                34vw 132vh 0px 3px rgba(236,72,153,0.37),
+                96vw 150vh 0px 2px rgba(244,63,94,0.80),
+                83vw 108vh 1px 3px rgba(103,232,249,0.42),
+                91vw 120vh 1px 4px rgba(167,139,250,0.68),
+                86vw 125vh 1px 2px rgba(249,168,212,0.59),
+                34vw 140vh 3px 2px rgba(59,130,246,0.53),
+                81vw 150vh 0px 4px rgba(236,72,153,0.50),
+                95vw 117vh 2px 3px rgba(244,63,94,0.53),
+                62vw 120vh 0px 3px rgba(103,232,249,0.73),
+                93vw 105vh 3px 3px rgba(167,139,250,0.62),
+                89vw 122vh 0px 4px rgba(249,168,212,0.70),
+                50vw 113vh 1px 2px rgba(59,130,246,0.55);
+            animation: riseLayer7 22s linear infinite;
+            animation-delay: -21s;
+            will-change: transform;
+        }
+        .particle-layer-8 {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow:
+                41vw 118vh 4px 2px rgba(103,232,249,0.59),
+                72vw 131vh 2px 4px rgba(167,139,250,0.75),
+                97vw 103vh 0px 1px rgba(249,168,212,0.61),
+                58vw 101vh 1px 1px rgba(59,130,246,0.52),
+                0vw 127vh 1px 1px rgba(236,72,153,0.74),
+                38vw 110vh 2px 4px rgba(244,63,94,0.35),
+                46vw 116vh 2px 1px rgba(103,232,249,0.63),
+                83vw 110vh 3px 1px rgba(167,139,250,0.61),
+                92vw 144vh 1px 4px rgba(249,168,212,0.51),
+                11vw 145vh 0px 1px rgba(59,130,246,0.41),
+                9vw 108vh 1px 3px rgba(236,72,153,0.56),
+                56vw 100vh 2px 1px rgba(244,63,94,0.71),
+                54vw 144vh 3px 1px rgba(103,232,249,0.34),
+                49vw 105vh 0px 3px rgba(167,139,250,0.35),
+                47vw 119vh 3px 1px rgba(249,168,212,0.69),
+                96vw 108vh 1px 3px rgba(59,130,246,0.33),
+                72vw 100vh 1px 3px rgba(236,72,153,0.52),
+                92vw 113vh 1px 3px rgba(244,63,94,0.76),
+                78vw 143vh 1px 2px rgba(103,232,249,0.34),
+                12vw 108vh 0px 4px rgba(167,139,250,0.59),
+                49vw 122vh 2px 2px rgba(249,168,212,0.70),
+                31vw 117vh 0px 3px rgba(59,130,246,0.42),
+                76vw 138vh 4px 3px rgba(236,72,153,0.44),
+                88vw 101vh 2px 4px rgba(244,63,94,0.40),
+                77vw 132vh 3px 1px rgba(103,232,249,0.45),
+                6vw 150vh 1px 4px rgba(167,139,250,0.55),
+                14vw 115vh 4px 2px rgba(249,168,212,0.34),
+                1vw 123vh 1px 2px rgba(59,130,246,0.49),
+                72vw 126vh 4px 2px rgba(236,72,153,0.64),
+                97vw 130vh 0px 4px rgba(244,63,94,0.31),
+                8vw 100vh 1px 2px rgba(103,232,249,0.32),
+                7vw 150vh 4px 2px rgba(167,139,250,0.44),
+                91vw 132vh 3px 4px rgba(249,168,212,0.51),
+                51vw 105vh 4px 3px rgba(59,130,246,0.57),
+                19vw 117vh 2px 1px rgba(236,72,153,0.34),
+                26vw 109vh 2px 3px rgba(244,63,94,0.50),
+                81vw 148vh 0px 4px rgba(103,232,249,0.46),
+                55vw 146vh 1px 4px rgba(167,139,250,0.33),
+                11vw 127vh 3px 1px rgba(249,168,212,0.61),
+                7vw 119vh 1px 3px rgba(59,130,246,0.36),
+                90vw 108vh 0px 3px rgba(236,72,153,0.38),
+                44vw 133vh 2px 3px rgba(244,63,94,0.38),
+                16vw 147vh 2px 4px rgba(103,232,249,0.67),
+                15vw 149vh 2px 1px rgba(167,139,250,0.70),
+                34vw 133vh 2px 1px rgba(249,168,212,0.66),
+                73vw 140vh 3px 1px rgba(59,130,246,0.53),
+                46vw 103vh 4px 2px rgba(236,72,153,0.38),
+                20vw 116vh 0px 4px rgba(244,63,94,0.75),
+                86vw 146vh 1px 1px rgba(103,232,249,0.67),
+                0vw 102vh 0px 4px rgba(167,139,250,0.42),
+                60vw 123vh 1px 2px rgba(249,168,212,0.39),
+                4vw 135vh 3px 4px rgba(59,130,246,0.41),
+                31vw 126vh 2px 3px rgba(236,72,153,0.44),
+                9vw 136vh 0px 2px rgba(244,63,94,0.55),
+                6vw 111vh 4px 1px rgba(103,232,249,0.79),
+                51vw 104vh 2px 2px rgba(167,139,250,0.69),
+                39vw 120vh 4px 1px rgba(249,168,212,0.53),
+                47vw 112vh 4px 2px rgba(59,130,246,0.69),
+                94vw 139vh 3px 1px rgba(236,72,153,0.48),
+                63vw 149vh 1px 4px rgba(244,63,94,0.67),
+                69vw 148vh 1px 4px rgba(103,232,249,0.38),
+                52vw 101vh 4px 1px rgba(167,139,250,0.47),
+                88vw 100vh 0px 2px rgba(249,168,212,0.68),
+                48vw 147vh 2px 3px rgba(59,130,246,0.35),
+                67vw 115vh 3px 2px rgba(236,72,153,0.78),
+                18vw 145vh 0px 2px rgba(244,63,94,0.32),
+                29vw 133vh 2px 2px rgba(103,232,249,0.53),
+                95vw 105vh 0px 3px rgba(167,139,250,0.55),
+                81vw 125vh 4px 1px rgba(249,168,212,0.58),
+                55vw 142vh 1px 1px rgba(59,130,246,0.45),
+                40vw 125vh 2px 3px rgba(236,72,153,0.46),
+                34vw 114vh 1px 1px rgba(244,63,94,0.37),
+                98vw 137vh 1px 1px rgba(103,232,249,0.35),
+                57vw 129vh 3px 2px rgba(167,139,250,0.36),
+                45vw 149vh 3px 1px rgba(249,168,212,0.45),
+                33vw 107vh 1px 1px rgba(59,130,246,0.70),
+                38vw 145vh 4px 3px rgba(236,72,153,0.32),
+                41vw 109vh 1px 1px rgba(244,63,94,0.78),
+                50vw 132vh 2px 1px rgba(103,232,249,0.43),
+                22vw 101vh 3px 2px rgba(167,139,250,0.58),
+                70vw 115vh 3px 1px rgba(249,168,212,0.35),
+                17vw 107vh 0px 1px rgba(59,130,246,0.72),
+                28vw 108vh 3px 1px rgba(236,72,153,0.49),
+                80vw 141vh 4px 1px rgba(244,63,94,0.59),
+                9vw 101vh 1px 1px rgba(103,232,249,0.75),
+                56vw 108vh 2px 1px rgba(167,139,250,0.36),
+                59vw 103vh 4px 1px rgba(249,168,212,0.52),
+                92vw 125vh 0px 2px rgba(59,130,246,0.49),
+                54vw 111vh 1px 2px rgba(236,72,153,0.75),
+                35vw 117vh 1px 2px rgba(244,63,94,0.32),
+                79vw 139vh 2px 1px rgba(103,232,249,0.55),
+                70vw 130vh 0px 1px rgba(167,139,250,0.44),
+                17vw 126vh 4px 1px rgba(249,168,212,0.42),
+                69vw 150vh 3px 1px rgba(59,130,246,0.69),
+                45vw 130vh 3px 3px rgba(236,72,153,0.47),
+                72vw 132vh 3px 2px rgba(244,63,94,0.44),
+                3vw 120vh 1px 3px rgba(103,232,249,0.31),
+                99vw 117vh 3px 1px rgba(167,139,250,0.56),
+                98vw 137vh 1px 1px rgba(249,168,212,0.35),
+                84vw 115vh 4px 2px rgba(59,130,246,0.71);
+            animation: riseLayer8 23s linear infinite;
+            animation-delay: -24s;
+            will-change: transform;
+        }
+        .particle-layer-9 {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow:
+                94vw 103vh 1px 4px rgba(103,232,249,0.59),
+                49vw 122vh 1px 4px rgba(167,139,250,0.39),
+                75vw 120vh 2px 4px rgba(249,168,212,0.76),
+                3vw 145vh 2px 3px rgba(59,130,246,0.77),
+                72vw 109vh 1px 3px rgba(236,72,153,0.72),
+                63vw 134vh 1px 2px rgba(244,63,94,0.55),
+                11vw 103vh 4px 1px rgba(103,232,249,0.41),
+                67vw 130vh 2px 1px rgba(167,139,250,0.76),
+                25vw 108vh 1px 2px rgba(249,168,212,0.76),
+                41vw 103vh 1px 1px rgba(59,130,246,0.59),
+                18vw 149vh 4px 1px rgba(236,72,153,0.73),
+                9vw 123vh 3px 3px rgba(244,63,94,0.59),
+                43vw 119vh 1px 2px rgba(103,232,249,0.79),
+                93vw 127vh 3px 4px rgba(167,139,250,0.62),
+                22vw 145vh 4px 3px rgba(249,168,212,0.69),
+                28vw 142vh 1px 3px rgba(59,130,246,0.49),
+                93vw 144vh 1px 2px rgba(236,72,153,0.39),
+                0vw 144vh 3px 3px rgba(244,63,94,0.73),
+                98vw 136vh 1px 1px rgba(103,232,249,0.60),
+                78vw 114vh 4px 3px rgba(167,139,250,0.35),
+                63vw 109vh 0px 2px rgba(249,168,212,0.42),
+                40vw 110vh 0px 3px rgba(59,130,246,0.71),
+                85vw 140vh 2px 3px rgba(236,72,153,0.52),
+                33vw 113vh 0px 1px rgba(244,63,94,0.48),
+                100vw 106vh 0px 3px rgba(103,232,249,0.32),
+                56vw 146vh 1px 2px rgba(167,139,250,0.74),
+                63vw 124vh 4px 2px rgba(249,168,212,0.49),
+                61vw 150vh 4px 4px rgba(59,130,246,0.63),
+                87vw 114vh 3px 1px rgba(236,72,153,0.34),
+                4vw 118vh 2px 1px rgba(244,63,94,0.43),
+                13vw 104vh 1px 2px rgba(103,232,249,0.74),
+                20vw 146vh 4px 1px rgba(167,139,250,0.77),
+                11vw 121vh 4px 3px rgba(249,168,212,0.75),
+                90vw 101vh 1px 2px rgba(59,130,246,0.60),
+                55vw 110vh 0px 1px rgba(236,72,153,0.47),
+                24vw 126vh 4px 3px rgba(244,63,94,0.66),
+                93vw 134vh 2px 2px rgba(103,232,249,0.45),
+                12vw 103vh 4px 2px rgba(167,139,250,0.57),
+                62vw 109vh 2px 1px rgba(249,168,212,0.30),
+                11vw 118vh 4px 4px rgba(59,130,246,0.54),
+                12vw 101vh 1px 1px rgba(236,72,153,0.62),
+                10vw 130vh 0px 4px rgba(244,63,94,0.45),
+                50vw 130vh 2px 2px rgba(103,232,249,0.35),
+                69vw 124vh 2px 1px rgba(167,139,250,0.74),
+                47vw 111vh 0px 2px rgba(249,168,212,0.43),
+                59vw 116vh 2px 1px rgba(59,130,246,0.58),
+                19vw 148vh 0px 3px rgba(236,72,153,0.34),
+                44vw 134vh 4px 2px rgba(244,63,94,0.41),
+                7vw 124vh 4px 4px rgba(103,232,249,0.51),
+                68vw 143vh 3px 4px rgba(167,139,250,0.59),
+                30vw 130vh 0px 2px rgba(249,168,212,0.50),
+                91vw 102vh 4px 3px rgba(59,130,246,0.75),
+                73vw 143vh 1px 3px rgba(236,72,153,0.36),
+                96vw 128vh 1px 1px rgba(244,63,94,0.79),
+                24vw 108vh 3px 1px rgba(103,232,249,0.34),
+                87vw 127vh 1px 1px rgba(167,139,250,0.72),
+                33vw 120vh 0px 3px rgba(249,168,212,0.34),
+                71vw 125vh 2px 3px rgba(59,130,246,0.73),
+                66vw 129vh 0px 4px rgba(236,72,153,0.69),
+                79vw 137vh 3px 3px rgba(244,63,94,0.36),
+                19vw 109vh 4px 3px rgba(103,232,249,0.59),
+                12vw 106vh 0px 3px rgba(167,139,250,0.69),
+                68vw 122vh 2px 2px rgba(249,168,212,0.49),
+                62vw 136vh 3px 3px rgba(59,130,246,0.32),
+                35vw 125vh 4px 1px rgba(236,72,153,0.60),
+                88vw 125vh 3px 1px rgba(244,63,94,0.74),
+                42vw 144vh 0px 1px rgba(103,232,249,0.67),
+                34vw 123vh 2px 1px rgba(167,139,250,0.71),
+                38vw 119vh 3px 2px rgba(249,168,212,0.73),
+                87vw 106vh 1px 4px rgba(59,130,246,0.37),
+                95vw 128vh 2px 4px rgba(236,72,153,0.43),
+                53vw 138vh 0px 3px rgba(244,63,94,0.39),
+                27vw 126vh 3px 3px rgba(103,232,249,0.68),
+                47vw 103vh 1px 3px rgba(167,139,250,0.33),
+                90vw 132vh 1px 2px rgba(249,168,212,0.69),
+                67vw 136vh 1px 1px rgba(59,130,246,0.40),
+                25vw 103vh 0px 1px rgba(236,72,153,0.53),
+                46vw 145vh 2px 1px rgba(244,63,94,0.48),
+                59vw 132vh 0px 2px rgba(103,232,249,0.64),
+                30vw 123vh 4px 2px rgba(167,139,250,0.52),
+                60vw 137vh 2px 3px rgba(249,168,212,0.47),
+                33vw 147vh 0px 4px rgba(59,130,246,0.44),
+                49vw 103vh 4px 1px rgba(236,72,153,0.69),
+                27vw 114vh 1px 3px rgba(244,63,94,0.64),
+                34vw 141vh 4px 2px rgba(103,232,249,0.31),
+                99vw 149vh 0px 3px rgba(167,139,250,0.54),
+                16vw 141vh 4px 1px rgba(249,168,212,0.70),
+                28vw 116vh 2px 3px rgba(59,130,246,0.66),
+                90vw 141vh 3px 2px rgba(236,72,153,0.75),
+                44vw 129vh 1px 2px rgba(244,63,94,0.53),
+                86vw 133vh 4px 4px rgba(103,232,249,0.50),
+                13vw 100vh 2px 3px rgba(167,139,250,0.58),
+                76vw 138vh 2px 2px rgba(249,168,212,0.64),
+                61vw 104vh 2px 2px rgba(59,130,246,0.62),
+                35vw 116vh 2px 3px rgba(236,72,153,0.39),
+                66vw 148vh 0px 1px rgba(244,63,94,0.70),
+                76vw 125vh 2px 3px rgba(103,232,249,0.64),
+                92vw 101vh 3px 3px rgba(167,139,250,0.80),
+                33vw 126vh 3px 2px rgba(249,168,212,0.67),
+                74vw 145vh 1px 3px rgba(59,130,246,0.47);
+            animation: riseLayer9 24s linear infinite;
+            animation-delay: -27s;
+            will-change: transform;
+        }
+        .particle-layer-10 {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow:
+                91vw 114vh 4px 3px rgba(103,232,249,0.62),
+                60vw 142vh 4px 2px rgba(167,139,250,0.45),
+                21vw 142vh 1px 3px rgba(249,168,212,0.45),
+                60vw 108vh 2px 3px rgba(59,130,246,0.66),
+                71vw 148vh 2px 1px rgba(236,72,153,0.63),
+                28vw 122vh 2px 1px rgba(244,63,94,0.51),
+                42vw 123vh 4px 2px rgba(103,232,249,0.45),
+                15vw 130vh 4px 1px rgba(167,139,250,0.59),
+                79vw 104vh 1px 2px rgba(249,168,212,0.55),
+                87vw 124vh 2px 3px rgba(59,130,246,0.51),
+                19vw 108vh 2px 1px rgba(236,72,153,0.50),
+                72vw 129vh 2px 1px rgba(244,63,94,0.73),
+                23vw 149vh 3px 1px rgba(103,232,249,0.47),
+                22vw 120vh 0px 3px rgba(167,139,250,0.30),
+                35vw 113vh 1px 4px rgba(249,168,212,0.59),
+                20vw 131vh 0px 4px rgba(59,130,246,0.36),
+                55vw 140vh 3px 2px rgba(236,72,153,0.51),
+                61vw 124vh 0px 1px rgba(244,63,94,0.57),
+                93vw 123vh 2px 1px rgba(103,232,249,0.68),
+                67vw 112vh 0px 1px rgba(167,139,250,0.61),
+                31vw 114vh 2px 3px rgba(249,168,212,0.46),
+                13vw 124vh 4px 3px rgba(59,130,246,0.45),
+                8vw 102vh 2px 2px rgba(236,72,153,0.53),
+                66vw 138vh 2px 3px rgba(244,63,94,0.52),
+                87vw 108vh 3px 2px rgba(103,232,249,0.48),
+                24vw 110vh 3px 4px rgba(167,139,250,0.31),
+                28vw 146vh 1px 1px rgba(249,168,212,0.67),
+                75vw 132vh 0px 1px rgba(59,130,246,0.48),
+                83vw 150vh 3px 1px rgba(236,72,153,0.74),
+                32vw 149vh 4px 3px rgba(244,63,94,0.32),
+                6vw 142vh 0px 1px rgba(103,232,249,0.32),
+                14vw 126vh 3px 2px rgba(167,139,250,0.36),
+                32vw 130vh 1px 3px rgba(249,168,212,0.40),
+                87vw 140vh 2px 1px rgba(59,130,246,0.51),
+                12vw 142vh 2px 3px rgba(236,72,153,0.61),
+                89vw 108vh 0px 2px rgba(244,63,94,0.56),
+                79vw 107vh 0px 2px rgba(103,232,249,0.69),
+                63vw 112vh 1px 3px rgba(167,139,250,0.69),
+                66vw 112vh 3px 2px rgba(249,168,212,0.45),
+                5vw 135vh 1px 2px rgba(59,130,246,0.64),
+                61vw 121vh 0px 1px rgba(236,72,153,0.31),
+                11vw 107vh 4px 4px rgba(244,63,94,0.63),
+                19vw 105vh 4px 4px rgba(103,232,249,0.34),
+                92vw 106vh 1px 2px rgba(167,139,250,0.53),
+                37vw 116vh 0px 2px rgba(249,168,212,0.35),
+                22vw 102vh 2px 4px rgba(59,130,246,0.48),
+                86vw 120vh 0px 2px rgba(236,72,153,0.35),
+                97vw 102vh 1px 1px rgba(244,63,94,0.63),
+                21vw 121vh 3px 2px rgba(103,232,249,0.78),
+                34vw 146vh 2px 1px rgba(167,139,250,0.71),
+                23vw 107vh 3px 2px rgba(249,168,212,0.78),
+                34vw 124vh 3px 3px rgba(59,130,246,0.70),
+                83vw 110vh 1px 1px rgba(236,72,153,0.65),
+                7vw 110vh 3px 1px rgba(244,63,94,0.76),
+                61vw 136vh 3px 3px rgba(103,232,249,0.39),
+                48vw 149vh 4px 2px rgba(167,139,250,0.31),
+                87vw 146vh 3px 1px rgba(249,168,212,0.76),
+                14vw 126vh 0px 2px rgba(59,130,246,0.33),
+                83vw 120vh 4px 1px rgba(236,72,153,0.68),
+                73vw 146vh 1px 3px rgba(244,63,94,0.79),
+                85vw 121vh 4px 3px rgba(103,232,249,0.64),
+                79vw 106vh 1px 2px rgba(167,139,250,0.54),
+                84vw 143vh 3px 3px rgba(249,168,212,0.37),
+                71vw 139vh 0px 1px rgba(59,130,246,0.62),
+                20vw 132vh 3px 4px rgba(236,72,153,0.73),
+                21vw 104vh 3px 4px rgba(244,63,94,0.46),
+                42vw 117vh 4px 1px rgba(103,232,249,0.41),
+                82vw 124vh 1px 2px rgba(167,139,250,0.34),
+                56vw 136vh 0px 2px rgba(249,168,212,0.73),
+                57vw 120vh 3px 1px rgba(59,130,246,0.67),
+                2vw 106vh 3px 2px rgba(236,72,153,0.32),
+                70vw 100vh 0px 4px rgba(244,63,94,0.70),
+                79vw 140vh 4px 2px rgba(103,232,249,0.58),
+                83vw 142vh 2px 2px rgba(167,139,250,0.48),
+                6vw 114vh 3px 4px rgba(249,168,212,0.47),
+                98vw 139vh 3px 3px rgba(59,130,246,0.66),
+                46vw 145vh 0px 2px rgba(236,72,153,0.35),
+                84vw 114vh 2px 1px rgba(244,63,94,0.48),
+                81vw 118vh 4px 3px rgba(103,232,249,0.49),
+                13vw 102vh 3px 1px rgba(167,139,250,0.37),
+                91vw 147vh 3px 3px rgba(249,168,212,0.35),
+                78vw 112vh 0px 1px rgba(59,130,246,0.77),
+                50vw 113vh 1px 2px rgba(236,72,153,0.66),
+                13vw 148vh 0px 2px rgba(244,63,94,0.76),
+                86vw 137vh 3px 1px rgba(103,232,249,0.53),
+                75vw 132vh 3px 1px rgba(167,139,250,0.30),
+                94vw 103vh 3px 3px rgba(249,168,212,0.72),
+                61vw 132vh 1px 4px rgba(59,130,246,0.65),
+                22vw 146vh 1px 4px rgba(236,72,153,0.35),
+                84vw 138vh 2px 3px rgba(244,63,94,0.55),
+                49vw 126vh 1px 3px rgba(103,232,249,0.44),
+                43vw 118vh 1px 2px rgba(167,139,250,0.37),
+                77vw 144vh 4px 3px rgba(249,168,212,0.45),
+                89vw 135vh 2px 4px rgba(59,130,246,0.66),
+                70vw 140vh 1px 1px rgba(236,72,153,0.40),
+                91vw 118vh 2px 3px rgba(244,63,94,0.76),
+                16vw 145vh 1px 3px rgba(103,232,249,0.55),
+                88vw 140vh 0px 2px rgba(167,139,250,0.68),
+                71vw 130vh 4px 3px rgba(249,168,212,0.77),
+                90vw 126vh 4px 3px rgba(59,130,246,0.44);
+            animation: riseLayer10 25s linear infinite;
+            animation-delay: -30s;
+            will-change: transform;
+        }
+
+        @keyframes riseLayer1 {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-130vh) translateX(-10px);
+                opacity: 1;
+            }
+        }
+        @keyframes riseLayer2 {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-130vh) translateX(0px);
+                opacity: 1;
+            }
+        }
+        @keyframes riseLayer3 {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-130vh) translateX(10px);
+                opacity: 1;
+            }
+        }
+        @keyframes riseLayer4 {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-130vh) translateX(20px);
+                opacity: 1;
+            }
+        }
+        @keyframes riseLayer5 {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-130vh) translateX(-20px);
+                opacity: 1;
+            }
+        }
+        @keyframes riseLayer6 {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-130vh) translateX(-10px);
+                opacity: 1;
+            }
+        }
+        @keyframes riseLayer7 {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-130vh) translateX(0px);
+                opacity: 1;
+            }
+        }
+        @keyframes riseLayer8 {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-130vh) translateX(10px);
+                opacity: 1;
+            }
+        }
+        @keyframes riseLayer9 {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-130vh) translateX(20px);
+                opacity: 1;
+            }
+        }
+        @keyframes riseLayer10 {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-130vh) translateX(-20px);
+                opacity: 1;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .particles-container div { animation: none; }
+        }
+        }
+    
+        /* Animated Mesh Gradient Background */
+        .animated-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            background: linear-gradient(125deg, 
+                rgba(6,182,212,0.15) 0%, 
+                rgba(59,130,246,0.15) 25%, 
+                rgba(139,92,246,0.15) 50%, 
+                rgba(236,72,153,0.15) 75%, 
+                rgba(244,63,94,0.15) 100%);
+            background-size: 400% 400%;
+            animation: meshShift 20s ease infinite;
+            will-change: background-position;
+        }
+
+        .animated-mesh::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(103,232,249,0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(167,139,250,0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(249,168,212,0.3) 0%, transparent 40%);
+            animation: blobFloat 15s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .animated-mesh::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 60% 60%, rgba(59,130,246,0.3) 0%, transparent 45%),
+                radial-gradient(circle at 30% 30%, rgba(236,72,153,0.3) 0%, transparent 40%);
+            animation: blobFloat 18s ease-in-out infinite reverse;
+            will-change: transform;
+        }
+
+        @keyframes meshShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes blobFloat {
+            0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            33% { transform: translate(30px, -30px) scale(1.1) rotate(5deg); }
+            66% { transform: translate(-20px, 20px) scale(0.9) rotate(-5deg); }
+        }
+
+        /* Performance: Pause animation when tab is hidden */
+        @media (prefers-reduced-motion: reduce) {
+            .animated-mesh, .animated-mesh::before, .animated-mesh::after {
+                animation: none;
+            }
+        }
+
+        /* 100 Floating Particles */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .float-particle {
+            position: absolute;
+            border-radius: 50%;
+            will-change: transform;
+            bottom: -20px;
+        }
+
+        .fp-1 {
+            width: 3px;
+            height: 3px;
+            background: rgba(167,139,250,0.6);
+            left: 0.9%;
+            box-shadow: 0 0 6px 1px rgba(167,139,250,0.3);
+            animation: rise13 13s linear infinite;
+            animation-delay: 34.4s;
+        }
+
+        .fp-2 {
+            width: 4px;
+            height: 4px;
+            background: rgba(249,168,212,0.7);
+            left: 1.8%;
+            box-shadow: 0 0 8px 2px rgba(249,168,212,0.3);
+            animation: rise14 14s linear infinite;
+            animation-delay: 33.8s;
+        }
+
+        .fp-3 {
+            width: 5px;
+            height: 5px;
+            background: rgba(59,130,246,0.8);
+            left: 2.7%;
+            box-shadow: 0 0 10px 2px rgba(59,130,246,0.3);
+            animation: rise15 15s linear infinite;
+            animation-delay: 33.2s;
+        }
+
+        .fp-4 {
+            width: 6px;
+            height: 6px;
+            background: rgba(236,72,153,0.9);
+            left: 3.6%;
+            box-shadow: 0 0 12px 3px rgba(236,72,153,0.3);
+            animation: rise16 16s linear infinite;
+            animation-delay: 32.6s;
+        }
+
+        .fp-5 {
+            width: 7px;
+            height: 7px;
+            background: rgba(244,63,94,0.5);
+            left: 4.5%;
+            box-shadow: 0 0 14px 3px rgba(244,63,94,0.3);
+            animation: rise17 17s linear infinite;
+            animation-delay: 32.0s;
+        }
+
+        .fp-6 {
+            width: 8px;
+            height: 8px;
+            background: rgba(103,232,249,0.6);
+            left: 5.4%;
+            box-shadow: 0 0 16px 4px rgba(103,232,249,0.3);
+            animation: rise18 18s linear infinite;
+            animation-delay: 31.4s;
+        }
+
+        .fp-7 {
+            width: 9px;
+            height: 9px;
+            background: rgba(167,139,250,0.7);
+            left: 6.3%;
+            box-shadow: 0 0 18px 4px rgba(167,139,250,0.3);
+            animation: rise19 19s linear infinite;
+            animation-delay: 30.8s;
+        }
+
+        .fp-8 {
+            width: 10px;
+            height: 10px;
+            background: rgba(249,168,212,0.8);
+            left: 7.2%;
+            box-shadow: 0 0 20px 5px rgba(249,168,212,0.3);
+            animation: rise20 20s linear infinite;
+            animation-delay: 30.2s;
+        }
+
+        .fp-9 {
+            width: 11px;
+            height: 11px;
+            background: rgba(59,130,246,0.9);
+            left: 8.1%;
+            box-shadow: 0 0 22px 5px rgba(59,130,246,0.3);
+            animation: rise21 21s linear infinite;
+            animation-delay: 29.6s;
+        }
+
+        .fp-10 {
+            width: 2px;
+            height: 2px;
+            background: rgba(236,72,153,0.5);
+            left: 9.0%;
+            box-shadow: 0 0 4px 1px rgba(236,72,153,0.3);
+            animation: rise22 22s linear infinite;
+            animation-delay: 29.0s;
+        }
+
+        .fp-11 {
+            width: 3px;
+            height: 3px;
+            background: rgba(244,63,94,0.6);
+            left: 9.9%;
+            box-shadow: 0 0 6px 1px rgba(244,63,94,0.3);
+            animation: rise23 23s linear infinite;
+            animation-delay: 28.4s;
+        }
+
+        .fp-12 {
+            width: 4px;
+            height: 4px;
+            background: rgba(103,232,249,0.7);
+            left: 10.8%;
+            box-shadow: 0 0 8px 2px rgba(103,232,249,0.3);
+            animation: rise24 24s linear infinite;
+            animation-delay: 27.8s;
+        }
+
+        .fp-13 {
+            width: 5px;
+            height: 5px;
+            background: rgba(167,139,250,0.8);
+            left: 11.7%;
+            box-shadow: 0 0 10px 2px rgba(167,139,250,0.3);
+            animation: rise25 25s linear infinite;
+            animation-delay: 27.2s;
+        }
+
+        .fp-14 {
+            width: 6px;
+            height: 6px;
+            background: rgba(249,168,212,0.9);
+            left: 12.6%;
+            box-shadow: 0 0 12px 3px rgba(249,168,212,0.3);
+            animation: rise26 26s linear infinite;
+            animation-delay: 26.6s;
+        }
+
+        .fp-15 {
+            width: 7px;
+            height: 7px;
+            background: rgba(59,130,246,0.5);
+            left: 13.5%;
+            box-shadow: 0 0 14px 3px rgba(59,130,246,0.3);
+            animation: rise12 12s linear infinite;
+            animation-delay: 26.0s;
+        }
+
+        .fp-16 {
+            width: 8px;
+            height: 8px;
+            background: rgba(236,72,153,0.6);
+            left: 14.4%;
+            box-shadow: 0 0 16px 4px rgba(236,72,153,0.3);
+            animation: rise13 13s linear infinite;
+            animation-delay: 25.4s;
+        }
+
+        .fp-17 {
+            width: 9px;
+            height: 9px;
+            background: rgba(244,63,94,0.7);
+            left: 15.3%;
+            box-shadow: 0 0 18px 4px rgba(244,63,94,0.3);
+            animation: rise14 14s linear infinite;
+            animation-delay: 24.8s;
+        }
+
+        .fp-18 {
+            width: 10px;
+            height: 10px;
+            background: rgba(103,232,249,0.8);
+            left: 16.2%;
+            box-shadow: 0 0 20px 5px rgba(103,232,249,0.3);
+            animation: rise15 15s linear infinite;
+            animation-delay: 24.2s;
+        }
+
+        .fp-19 {
+            width: 11px;
+            height: 11px;
+            background: rgba(167,139,250,0.9);
+            left: 17.1%;
+            box-shadow: 0 0 22px 5px rgba(167,139,250,0.3);
+            animation: rise16 16s linear infinite;
+            animation-delay: 23.6s;
+        }
+
+        .fp-20 {
+            width: 2px;
+            height: 2px;
+            background: rgba(249,168,212,0.5);
+            left: 18.0%;
+            box-shadow: 0 0 4px 1px rgba(249,168,212,0.3);
+            animation: rise17 17s linear infinite;
+            animation-delay: 23.0s;
+        }
+
+        .fp-21 {
+            width: 3px;
+            height: 3px;
+            background: rgba(59,130,246,0.6);
+            left: 18.9%;
+            box-shadow: 0 0 6px 1px rgba(59,130,246,0.3);
+            animation: rise18 18s linear infinite;
+            animation-delay: 22.4s;
+        }
+
+        .fp-22 {
+            width: 4px;
+            height: 4px;
+            background: rgba(236,72,153,0.7);
+            left: 19.8%;
+            box-shadow: 0 0 8px 2px rgba(236,72,153,0.3);
+            animation: rise19 19s linear infinite;
+            animation-delay: 21.8s;
+        }
+
+        .fp-23 {
+            width: 5px;
+            height: 5px;
+            background: rgba(244,63,94,0.8);
+            left: 20.7%;
+            box-shadow: 0 0 10px 2px rgba(244,63,94,0.3);
+            animation: rise20 20s linear infinite;
+            animation-delay: 21.2s;
+        }
+
+        .fp-24 {
+            width: 6px;
+            height: 6px;
+            background: rgba(103,232,249,0.9);
+            left: 21.6%;
+            box-shadow: 0 0 12px 3px rgba(103,232,249,0.3);
+            animation: rise21 21s linear infinite;
+            animation-delay: 20.6s;
+        }
+
+        .fp-25 {
+            width: 7px;
+            height: 7px;
+            background: rgba(167,139,250,0.5);
+            left: 22.5%;
+            box-shadow: 0 0 14px 3px rgba(167,139,250,0.3);
+            animation: rise22 22s linear infinite;
+            animation-delay: 20.0s;
+        }
+
+        .fp-26 {
+            width: 8px;
+            height: 8px;
+            background: rgba(249,168,212,0.6);
+            left: 23.4%;
+            box-shadow: 0 0 16px 4px rgba(249,168,212,0.3);
+            animation: rise23 23s linear infinite;
+            animation-delay: 19.4s;
+        }
+
+        .fp-27 {
+            width: 9px;
+            height: 9px;
+            background: rgba(59,130,246,0.7);
+            left: 24.3%;
+            box-shadow: 0 0 18px 4px rgba(59,130,246,0.3);
+            animation: rise24 24s linear infinite;
+            animation-delay: 18.8s;
+        }
+
+        .fp-28 {
+            width: 10px;
+            height: 10px;
+            background: rgba(236,72,153,0.8);
+            left: 25.2%;
+            box-shadow: 0 0 20px 5px rgba(236,72,153,0.3);
+            animation: rise25 25s linear infinite;
+            animation-delay: 18.2s;
+        }
+
+        .fp-29 {
+            width: 11px;
+            height: 11px;
+            background: rgba(244,63,94,0.9);
+            left: 26.1%;
+            box-shadow: 0 0 22px 5px rgba(244,63,94,0.3);
+            animation: rise26 26s linear infinite;
+            animation-delay: 17.6s;
+        }
+
+        .fp-30 {
+            width: 2px;
+            height: 2px;
+            background: rgba(103,232,249,0.5);
+            left: 27.0%;
+            box-shadow: 0 0 4px 1px rgba(103,232,249,0.3);
+            animation: rise12 12s linear infinite;
+            animation-delay: 17.0s;
+        }
+
+        .fp-31 {
+            width: 3px;
+            height: 3px;
+            background: rgba(167,139,250,0.6);
+            left: 27.9%;
+            box-shadow: 0 0 6px 1px rgba(167,139,250,0.3);
+            animation: rise13 13s linear infinite;
+            animation-delay: 16.4s;
+        }
+
+        .fp-32 {
+            width: 4px;
+            height: 4px;
+            background: rgba(249,168,212,0.7);
+            left: 28.8%;
+            box-shadow: 0 0 8px 2px rgba(249,168,212,0.3);
+            animation: rise14 14s linear infinite;
+            animation-delay: 15.8s;
+        }
+
+        .fp-33 {
+            width: 5px;
+            height: 5px;
+            background: rgba(59,130,246,0.8);
+            left: 29.7%;
+            box-shadow: 0 0 10px 2px rgba(59,130,246,0.3);
+            animation: rise15 15s linear infinite;
+            animation-delay: 15.2s;
+        }
+
+        .fp-34 {
+            width: 6px;
+            height: 6px;
+            background: rgba(236,72,153,0.9);
+            left: 30.6%;
+            box-shadow: 0 0 12px 3px rgba(236,72,153,0.3);
+            animation: rise16 16s linear infinite;
+            animation-delay: 14.6s;
+        }
+
+        .fp-35 {
+            width: 7px;
+            height: 7px;
+            background: rgba(244,63,94,0.5);
+            left: 31.5%;
+            box-shadow: 0 0 14px 3px rgba(244,63,94,0.3);
+            animation: rise17 17s linear infinite;
+            animation-delay: 14.0s;
+        }
+
+        .fp-36 {
+            width: 8px;
+            height: 8px;
+            background: rgba(103,232,249,0.6);
+            left: 32.4%;
+            box-shadow: 0 0 16px 4px rgba(103,232,249,0.3);
+            animation: rise18 18s linear infinite;
+            animation-delay: 13.4s;
+        }
+
+        .fp-37 {
+            width: 9px;
+            height: 9px;
+            background: rgba(167,139,250,0.7);
+            left: 33.3%;
+            box-shadow: 0 0 18px 4px rgba(167,139,250,0.3);
+            animation: rise19 19s linear infinite;
+            animation-delay: 12.8s;
+        }
+
+        .fp-38 {
+            width: 10px;
+            height: 10px;
+            background: rgba(249,168,212,0.8);
+            left: 34.2%;
+            box-shadow: 0 0 20px 5px rgba(249,168,212,0.3);
+            animation: rise20 20s linear infinite;
+            animation-delay: 12.2s;
+        }
+
+        .fp-39 {
+            width: 11px;
+            height: 11px;
+            background: rgba(59,130,246,0.9);
+            left: 35.1%;
+            box-shadow: 0 0 22px 5px rgba(59,130,246,0.3);
+            animation: rise21 21s linear infinite;
+            animation-delay: 11.6s;
+        }
+
+        .fp-40 {
+            width: 2px;
+            height: 2px;
+            background: rgba(236,72,153,0.5);
+            left: 36.0%;
+            box-shadow: 0 0 4px 1px rgba(236,72,153,0.3);
+            animation: rise22 22s linear infinite;
+            animation-delay: 11.0s;
+        }
+
+        .fp-41 {
+            width: 3px;
+            height: 3px;
+            background: rgba(244,63,94,0.6);
+            left: 36.9%;
+            box-shadow: 0 0 6px 1px rgba(244,63,94,0.3);
+            animation: rise23 23s linear infinite;
+            animation-delay: 10.4s;
+        }
+
+        .fp-42 {
+            width: 4px;
+            height: 4px;
+            background: rgba(103,232,249,0.7);
+            left: 37.8%;
+            box-shadow: 0 0 8px 2px rgba(103,232,249,0.3);
+            animation: rise24 24s linear infinite;
+            animation-delay: 9.8s;
+        }
+
+        .fp-43 {
+            width: 5px;
+            height: 5px;
+            background: rgba(167,139,250,0.8);
+            left: 38.7%;
+            box-shadow: 0 0 10px 2px rgba(167,139,250,0.3);
+            animation: rise25 25s linear infinite;
+            animation-delay: 9.2s;
+        }
+
+        .fp-44 {
+            width: 6px;
+            height: 6px;
+            background: rgba(249,168,212,0.9);
+            left: 39.6%;
+            box-shadow: 0 0 12px 3px rgba(249,168,212,0.3);
+            animation: rise26 26s linear infinite;
+            animation-delay: 8.6s;
+        }
+
+        .fp-45 {
+            width: 7px;
+            height: 7px;
+            background: rgba(59,130,246,0.5);
+            left: 40.5%;
+            box-shadow: 0 0 14px 3px rgba(59,130,246,0.3);
+            animation: rise12 12s linear infinite;
+            animation-delay: 8.0s;
+        }
+
+        .fp-46 {
+            width: 8px;
+            height: 8px;
+            background: rgba(236,72,153,0.6);
+            left: 41.4%;
+            box-shadow: 0 0 16px 4px rgba(236,72,153,0.3);
+            animation: rise13 13s linear infinite;
+            animation-delay: 7.4s;
+        }
+
+        .fp-47 {
+            width: 9px;
+            height: 9px;
+            background: rgba(244,63,94,0.7);
+            left: 42.3%;
+            box-shadow: 0 0 18px 4px rgba(244,63,94,0.3);
+            animation: rise14 14s linear infinite;
+            animation-delay: 6.8s;
+        }
+
+        .fp-48 {
+            width: 10px;
+            height: 10px;
+            background: rgba(103,232,249,0.8);
+            left: 43.2%;
+            box-shadow: 0 0 20px 5px rgba(103,232,249,0.3);
+            animation: rise15 15s linear infinite;
+            animation-delay: 6.2s;
+        }
+
+        .fp-49 {
+            width: 11px;
+            height: 11px;
+            background: rgba(167,139,250,0.9);
+            left: 44.1%;
+            box-shadow: 0 0 22px 5px rgba(167,139,250,0.3);
+            animation: rise16 16s linear infinite;
+            animation-delay: 5.6s;
+        }
+
+        .fp-50 {
+            width: 2px;
+            height: 2px;
+            background: rgba(249,168,212,0.5);
+            left: 45.0%;
+            box-shadow: 0 0 4px 1px rgba(249,168,212,0.3);
+            animation: rise17 17s linear infinite;
+            animation-delay: 5.0s;
+        }
+
+        .fp-51 {
+            width: 3px;
+            height: 3px;
+            background: rgba(59,130,246,0.6);
+            left: 45.9%;
+            box-shadow: 0 0 6px 1px rgba(59,130,246,0.3);
+            animation: rise18 18s linear infinite;
+            animation-delay: 4.4s;
+        }
+
+        .fp-52 {
+            width: 4px;
+            height: 4px;
+            background: rgba(236,72,153,0.7);
+            left: 46.8%;
+            box-shadow: 0 0 8px 2px rgba(236,72,153,0.3);
+            animation: rise19 19s linear infinite;
+            animation-delay: 3.8s;
+        }
+
+        .fp-53 {
+            width: 5px;
+            height: 5px;
+            background: rgba(244,63,94,0.8);
+            left: 47.7%;
+            box-shadow: 0 0 10px 2px rgba(244,63,94,0.3);
+            animation: rise20 20s linear infinite;
+            animation-delay: 3.2s;
+        }
+
+        .fp-54 {
+            width: 6px;
+            height: 6px;
+            background: rgba(103,232,249,0.9);
+            left: 48.6%;
+            box-shadow: 0 0 12px 3px rgba(103,232,249,0.3);
+            animation: rise21 21s linear infinite;
+            animation-delay: 2.6s;
+        }
+
+        .fp-55 {
+            width: 7px;
+            height: 7px;
+            background: rgba(167,139,250,0.5);
+            left: 49.5%;
+            box-shadow: 0 0 14px 3px rgba(167,139,250,0.3);
+            animation: rise22 22s linear infinite;
+            animation-delay: 2.0s;
+        }
+
+        .fp-56 {
+            width: 8px;
+            height: 8px;
+            background: rgba(249,168,212,0.6);
+            left: 50.4%;
+            box-shadow: 0 0 16px 4px rgba(249,168,212,0.3);
+            animation: rise23 23s linear infinite;
+            animation-delay: 1.4s;
+        }
+
+        .fp-57 {
+            width: 9px;
+            height: 9px;
+            background: rgba(59,130,246,0.7);
+            left: 51.3%;
+            box-shadow: 0 0 18px 4px rgba(59,130,246,0.3);
+            animation: rise24 24s linear infinite;
+            animation-delay: 0.8s;
+        }
+
+        .fp-58 {
+            width: 10px;
+            height: 10px;
+            background: rgba(236,72,153,0.8);
+            left: 52.2%;
+            box-shadow: 0 0 20px 5px rgba(236,72,153,0.3);
+            animation: rise25 25s linear infinite;
+            animation-delay: 0.2s;
+        }
+
+        .fp-59 {
+            width: 11px;
+            height: 11px;
+            background: rgba(244,63,94,0.9);
+            left: 53.1%;
+            box-shadow: 0 0 22px 5px rgba(244,63,94,0.3);
+            animation: rise26 26s linear infinite;
+            animation-delay: 34.6s;
+        }
+
+        .fp-60 {
+            width: 2px;
+            height: 2px;
+            background: rgba(103,232,249,0.5);
+            left: 54.0%;
+            box-shadow: 0 0 4px 1px rgba(103,232,249,0.3);
+            animation: rise12 12s linear infinite;
+            animation-delay: 34.0s;
+        }
+
+        .fp-61 {
+            width: 3px;
+            height: 3px;
+            background: rgba(167,139,250,0.6);
+            left: 54.9%;
+            box-shadow: 0 0 6px 1px rgba(167,139,250,0.3);
+            animation: rise13 13s linear infinite;
+            animation-delay: 33.4s;
+        }
+
+        .fp-62 {
+            width: 4px;
+            height: 4px;
+            background: rgba(249,168,212,0.7);
+            left: 55.8%;
+            box-shadow: 0 0 8px 2px rgba(249,168,212,0.3);
+            animation: rise14 14s linear infinite;
+            animation-delay: 32.8s;
+        }
+
+        .fp-63 {
+            width: 5px;
+            height: 5px;
+            background: rgba(59,130,246,0.8);
+            left: 56.7%;
+            box-shadow: 0 0 10px 2px rgba(59,130,246,0.3);
+            animation: rise15 15s linear infinite;
+            animation-delay: 32.2s;
+        }
+
+        .fp-64 {
+            width: 6px;
+            height: 6px;
+            background: rgba(236,72,153,0.9);
+            left: 57.6%;
+            box-shadow: 0 0 12px 3px rgba(236,72,153,0.3);
+            animation: rise16 16s linear infinite;
+            animation-delay: 31.6s;
+        }
+
+        .fp-65 {
+            width: 7px;
+            height: 7px;
+            background: rgba(244,63,94,0.5);
+            left: 58.5%;
+            box-shadow: 0 0 14px 3px rgba(244,63,94,0.3);
+            animation: rise17 17s linear infinite;
+            animation-delay: 31.0s;
+        }
+
+        .fp-66 {
+            width: 8px;
+            height: 8px;
+            background: rgba(103,232,249,0.6);
+            left: 59.4%;
+            box-shadow: 0 0 16px 4px rgba(103,232,249,0.3);
+            animation: rise18 18s linear infinite;
+            animation-delay: 30.4s;
+        }
+
+        .fp-67 {
+            width: 9px;
+            height: 9px;
+            background: rgba(167,139,250,0.7);
+            left: 60.3%;
+            box-shadow: 0 0 18px 4px rgba(167,139,250,0.3);
+            animation: rise19 19s linear infinite;
+            animation-delay: 29.8s;
+        }
+
+        .fp-68 {
+            width: 10px;
+            height: 10px;
+            background: rgba(249,168,212,0.8);
+            left: 61.2%;
+            box-shadow: 0 0 20px 5px rgba(249,168,212,0.3);
+            animation: rise20 20s linear infinite;
+            animation-delay: 29.2s;
+        }
+
+        .fp-69 {
+            width: 11px;
+            height: 11px;
+            background: rgba(59,130,246,0.9);
+            left: 62.1%;
+            box-shadow: 0 0 22px 5px rgba(59,130,246,0.3);
+            animation: rise21 21s linear infinite;
+            animation-delay: 28.6s;
+        }
+
+        .fp-70 {
+            width: 2px;
+            height: 2px;
+            background: rgba(236,72,153,0.5);
+            left: 63.0%;
+            box-shadow: 0 0 4px 1px rgba(236,72,153,0.3);
+            animation: rise22 22s linear infinite;
+            animation-delay: 28.0s;
+        }
+
+        .fp-71 {
+            width: 3px;
+            height: 3px;
+            background: rgba(244,63,94,0.6);
+            left: 63.9%;
+            box-shadow: 0 0 6px 1px rgba(244,63,94,0.3);
+            animation: rise23 23s linear infinite;
+            animation-delay: 27.4s;
+        }
+
+        .fp-72 {
+            width: 4px;
+            height: 4px;
+            background: rgba(103,232,249,0.7);
+            left: 64.8%;
+            box-shadow: 0 0 8px 2px rgba(103,232,249,0.3);
+            animation: rise24 24s linear infinite;
+            animation-delay: 26.8s;
+        }
+
+        .fp-73 {
+            width: 5px;
+            height: 5px;
+            background: rgba(167,139,250,0.8);
+            left: 65.7%;
+            box-shadow: 0 0 10px 2px rgba(167,139,250,0.3);
+            animation: rise25 25s linear infinite;
+            animation-delay: 26.2s;
+        }
+
+        .fp-74 {
+            width: 6px;
+            height: 6px;
+            background: rgba(249,168,212,0.9);
+            left: 66.6%;
+            box-shadow: 0 0 12px 3px rgba(249,168,212,0.3);
+            animation: rise26 26s linear infinite;
+            animation-delay: 25.6s;
+        }
+
+        .fp-75 {
+            width: 7px;
+            height: 7px;
+            background: rgba(59,130,246,0.5);
+            left: 67.5%;
+            box-shadow: 0 0 14px 3px rgba(59,130,246,0.3);
+            animation: rise12 12s linear infinite;
+            animation-delay: 25.0s;
+        }
+
+        .fp-76 {
+            width: 8px;
+            height: 8px;
+            background: rgba(236,72,153,0.6);
+            left: 68.4%;
+            box-shadow: 0 0 16px 4px rgba(236,72,153,0.3);
+            animation: rise13 13s linear infinite;
+            animation-delay: 24.4s;
+        }
+
+        .fp-77 {
+            width: 9px;
+            height: 9px;
+            background: rgba(244,63,94,0.7);
+            left: 69.3%;
+            box-shadow: 0 0 18px 4px rgba(244,63,94,0.3);
+            animation: rise14 14s linear infinite;
+            animation-delay: 23.8s;
+        }
+
+        .fp-78 {
+            width: 10px;
+            height: 10px;
+            background: rgba(103,232,249,0.8);
+            left: 70.2%;
+            box-shadow: 0 0 20px 5px rgba(103,232,249,0.3);
+            animation: rise15 15s linear infinite;
+            animation-delay: 23.2s;
+        }
+
+        .fp-79 {
+            width: 11px;
+            height: 11px;
+            background: rgba(167,139,250,0.9);
+            left: 71.1%;
+            box-shadow: 0 0 22px 5px rgba(167,139,250,0.3);
+            animation: rise16 16s linear infinite;
+            animation-delay: 22.6s;
+        }
+
+        .fp-80 {
+            width: 2px;
+            height: 2px;
+            background: rgba(249,168,212,0.5);
+            left: 72.0%;
+            box-shadow: 0 0 4px 1px rgba(249,168,212,0.3);
+            animation: rise17 17s linear infinite;
+            animation-delay: 22.0s;
+        }
+
+        .fp-81 {
+            width: 3px;
+            height: 3px;
+            background: rgba(59,130,246,0.6);
+            left: 72.9%;
+            box-shadow: 0 0 6px 1px rgba(59,130,246,0.3);
+            animation: rise18 18s linear infinite;
+            animation-delay: 21.4s;
+        }
+
+        .fp-82 {
+            width: 4px;
+            height: 4px;
+            background: rgba(236,72,153,0.7);
+            left: 73.8%;
+            box-shadow: 0 0 8px 2px rgba(236,72,153,0.3);
+            animation: rise19 19s linear infinite;
+            animation-delay: 20.8s;
+        }
+
+        .fp-83 {
+            width: 5px;
+            height: 5px;
+            background: rgba(244,63,94,0.8);
+            left: 74.7%;
+            box-shadow: 0 0 10px 2px rgba(244,63,94,0.3);
+            animation: rise20 20s linear infinite;
+            animation-delay: 20.2s;
+        }
+
+        .fp-84 {
+            width: 6px;
+            height: 6px;
+            background: rgba(103,232,249,0.9);
+            left: 75.6%;
+            box-shadow: 0 0 12px 3px rgba(103,232,249,0.3);
+            animation: rise21 21s linear infinite;
+            animation-delay: 19.6s;
+        }
+
+        .fp-85 {
+            width: 7px;
+            height: 7px;
+            background: rgba(167,139,250,0.5);
+            left: 76.5%;
+            box-shadow: 0 0 14px 3px rgba(167,139,250,0.3);
+            animation: rise22 22s linear infinite;
+            animation-delay: 19.0s;
+        }
+
+        .fp-86 {
+            width: 8px;
+            height: 8px;
+            background: rgba(249,168,212,0.6);
+            left: 77.4%;
+            box-shadow: 0 0 16px 4px rgba(249,168,212,0.3);
+            animation: rise23 23s linear infinite;
+            animation-delay: 18.4s;
+        }
+
+        .fp-87 {
+            width: 9px;
+            height: 9px;
+            background: rgba(59,130,246,0.7);
+            left: 78.3%;
+            box-shadow: 0 0 18px 4px rgba(59,130,246,0.3);
+            animation: rise24 24s linear infinite;
+            animation-delay: 17.8s;
+        }
+
+        .fp-88 {
+            width: 10px;
+            height: 10px;
+            background: rgba(236,72,153,0.8);
+            left: 79.2%;
+            box-shadow: 0 0 20px 5px rgba(236,72,153,0.3);
+            animation: rise25 25s linear infinite;
+            animation-delay: 17.2s;
+        }
+
+        .fp-89 {
+            width: 11px;
+            height: 11px;
+            background: rgba(244,63,94,0.9);
+            left: 80.1%;
+            box-shadow: 0 0 22px 5px rgba(244,63,94,0.3);
+            animation: rise26 26s linear infinite;
+            animation-delay: 16.6s;
+        }
+
+        .fp-90 {
+            width: 2px;
+            height: 2px;
+            background: rgba(103,232,249,0.5);
+            left: 81.0%;
+            box-shadow: 0 0 4px 1px rgba(103,232,249,0.3);
+            animation: rise12 12s linear infinite;
+            animation-delay: 16.0s;
+        }
+
+        .fp-91 {
+            width: 3px;
+            height: 3px;
+            background: rgba(167,139,250,0.6);
+            left: 81.9%;
+            box-shadow: 0 0 6px 1px rgba(167,139,250,0.3);
+            animation: rise13 13s linear infinite;
+            animation-delay: 15.4s;
+        }
+
+        .fp-92 {
+            width: 4px;
+            height: 4px;
+            background: rgba(249,168,212,0.7);
+            left: 82.8%;
+            box-shadow: 0 0 8px 2px rgba(249,168,212,0.3);
+            animation: rise14 14s linear infinite;
+            animation-delay: 14.8s;
+        }
+
+        .fp-93 {
+            width: 5px;
+            height: 5px;
+            background: rgba(59,130,246,0.8);
+            left: 83.7%;
+            box-shadow: 0 0 10px 2px rgba(59,130,246,0.3);
+            animation: rise15 15s linear infinite;
+            animation-delay: 14.2s;
+        }
+
+        .fp-94 {
+            width: 6px;
+            height: 6px;
+            background: rgba(236,72,153,0.9);
+            left: 84.6%;
+            box-shadow: 0 0 12px 3px rgba(236,72,153,0.3);
+            animation: rise16 16s linear infinite;
+            animation-delay: 13.6s;
+        }
+
+        .fp-95 {
+            width: 7px;
+            height: 7px;
+            background: rgba(244,63,94,0.5);
+            left: 85.5%;
+            box-shadow: 0 0 14px 3px rgba(244,63,94,0.3);
+            animation: rise17 17s linear infinite;
+            animation-delay: 13.0s;
+        }
+
+        .fp-96 {
+            width: 8px;
+            height: 8px;
+            background: rgba(103,232,249,0.6);
+            left: 86.4%;
+            box-shadow: 0 0 16px 4px rgba(103,232,249,0.3);
+            animation: rise18 18s linear infinite;
+            animation-delay: 12.4s;
+        }
+
+        .fp-97 {
+            width: 9px;
+            height: 9px;
+            background: rgba(167,139,250,0.7);
+            left: 87.3%;
+            box-shadow: 0 0 18px 4px rgba(167,139,250,0.3);
+            animation: rise19 19s linear infinite;
+            animation-delay: 11.8s;
+        }
+
+        .fp-98 {
+            width: 10px;
+            height: 10px;
+            background: rgba(249,168,212,0.8);
+            left: 88.2%;
+            box-shadow: 0 0 20px 5px rgba(249,168,212,0.3);
+            animation: rise20 20s linear infinite;
+            animation-delay: 11.2s;
+        }
+
+        .fp-99 {
+            width: 11px;
+            height: 11px;
+            background: rgba(59,130,246,0.9);
+            left: 89.1%;
+            box-shadow: 0 0 22px 5px rgba(59,130,246,0.3);
+            animation: rise21 21s linear infinite;
+            animation-delay: 10.6s;
+        }
+
+        .fp-100 {
+            width: 2px;
+            height: 2px;
+            background: rgba(236,72,153,0.5);
+            left: 90.0%;
+            box-shadow: 0 0 4px 1px rgba(236,72,153,0.3);
+            animation: rise22 22s linear infinite;
+            animation-delay: 10.0s;
+        }
+
+        @keyframes rise13 {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            5% { opacity: 0.7; }
+            95% { opacity: 0.7; }
+            100% {
+                transform: translateY(-110vh) translateX(-19px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rise14 {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            5% { opacity: 0.7; }
+            95% { opacity: 0.7; }
+            100% {
+                transform: translateY(-110vh) translateX(-18px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rise15 {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            5% { opacity: 0.7; }
+            95% { opacity: 0.7; }
+            100% {
+                transform: translateY(-110vh) translateX(-17px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rise16 {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            5% { opacity: 0.7; }
+            95% { opacity: 0.7; }
+            100% {
+                transform: translateY(-110vh) translateX(-16px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rise17 {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            5% { opacity: 0.7; }
+            95% { opacity: 0.7; }
+            100% {
+                transform: translateY(-110vh) translateX(-15px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rise18 {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            5% { opacity: 0.7; }
+            95% { opacity: 0.7; }
+            100% {
+                transform: translateY(-110vh) translateX(-14px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rise19 {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            5% { opacity: 0.7; }
+            95% { opacity: 0.7; }
+            100% {
+                transform: translateY(-110vh) translateX(-13px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rise20 {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            5% { opacity: 0.7; }
+            95% { opacity: 0.7; }
+            100% {
+                transform: translateY(-110vh) translateX(-12px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rise21 {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            5% { opacity: 0.7; }
+            95% { opacity: 0.7; }
+            100% {
+                transform: translateY(-110vh) translateX(-11px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rise22 {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            5% { opacity: 0.7; }
+            95% { opacity: 0.7; }
+            100% {
+                transform: translateY(-110vh) translateX(-10px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rise23 {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            5% { opacity: 0.7; }
+            95% { opacity: 0.7; }
+            100% {
+                transform: translateY(-110vh) translateX(-9px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rise24 {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            5% { opacity: 0.7; }
+            95% { opacity: 0.7; }
+            100% {
+                transform: translateY(-110vh) translateX(-8px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rise25 {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            5% { opacity: 0.7; }
+            95% { opacity: 0.7; }
+            100% {
+                transform: translateY(-110vh) translateX(-7px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rise26 {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            5% { opacity: 0.7; }
+            95% { opacity: 0.7; }
+            100% {
+                transform: translateY(-110vh) translateX(-6px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rise12 {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            5% { opacity: 0.7; }
+            95% { opacity: 0.7; }
+            100% {
+                transform: translateY(-110vh) translateX(-5px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .float-particle { animation: none; }
+        }
+</style>
+</head>
+<body>
+    <div class="particles-container">
+        <div class="animated-mesh">
+        </div>
+        <!-- 1000 Random Floating Particles (10 layers x 100 shadows) -->
+        <div class="particle-layer-1"></div>
+        <div class="particle-layer-2"></div>
+        <div class="particle-layer-3"></div>
+        <div class="particle-layer-4"></div>
+        <div class="particle-layer-5"></div>
+        <div class="particle-layer-6"></div>
+        <div class="particle-layer-7"></div>
+        <div class="particle-layer-8"></div>
+        <div class="particle-layer-9"></div>
+        <div class="particle-layer-10"></div>>
+        
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="badge">✨ Glass Survey</div>
+            <h1>F4 Section Survey</h1>
+            <p>Teacher Support & Feedback Study</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-text" id="progressText">0% Complete</div>
+
+        <form id="surveyForm" action="https://formsubmit.co/stephannnimsara@gmail.com" method="POST">
+            <!-- FormSubmit settings -->
+            <input type="hidden" name="_subject" value="New F4 Survey Response!">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+                        <!-- Student Info -->
+            <div class="card">
+                <div class="question-header">
+                    <div class="q-number" style="background: linear-gradient(135deg, rgba(236,72,153,0.9), rgba(244,63,94,0.9));">i</div>
+                    <div class="q-text">Student Information</div>
+                </div>
+                <div class="input-group">
+                    <label class="label">Full Name</label>
+                    <input type="text" name="student_name" class="input" placeholder="Enter your full name..." required>
+                </div>
+                <div class="input-group">
+                    <label class="label">Class</label>
+                    <input type="text" name="student_class" class="input" placeholder="e.g., F4A, F4B, F4C..." required>
+                </div>
+            </div>
+
+            <!-- Q1 -->
+            <div class="card">
+                <div class="question-header">
+                    <div class="q-number">1</div>
+                    <div class="q-text">On a scale of 1-4, how much support do you receive from teachers?</div>
+                </div>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 'q1', 1)">
+                        <span class="option-emoji">😟</span>
+                        <span class="option-label">1</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q1', 2)">
+                        <span class="option-emoji">😐</span>
+                        <span class="option-label">2</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q1', 3)">
+                        <span class="option-emoji">🙂</span>
+                        <span class="option-label">3</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q1', 4)">
+                        <span class="option-emoji">🤩</span>
+                        <span class="option-label">4</span>
+                    </div>
+                </div>
+                <div class="scale-legend">
+                    <span class="scale-item">Very Little</span>
+                    <span class="scale-item">Some</span>
+                    <span class="scale-item">Sufficient</span>
+                    <span class="scale-item">High Support</span>
+                </div>
+                <input type="hidden" name="q1" id="q1">
+            </div>
+
+            <!-- Q2 -->
+            <div class="card">
+                <div class="question-header">
+                    <div class="q-number">2</div>
+                    <div class="q-text">Do you feel more motivated when teachers provide regular encouragement?</div>
+                </div>
+                <div class="options" style="grid-template-columns: 1fr 1fr;">
+                    <div class="option" onclick="selectOption(this, 'q2', 'yes')">
+                        <span class="option-emoji">✨</span>
+                        <span class="option-label">YES</span>
+                        <span class="option-sublabel">Absolutely!</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q2', 'no')">
+                        <span class="option-emoji">🤔</span>
+                        <span class="option-label">NO</span>
+                        <span class="option-sublabel">Not really</span>
+                    </div>
+                </div>
+                <input type="hidden" name="q2" id="q2">
+            </div>
+
+            <!-- Q3 -->
+            <div class="card">
+                <div class="question-header">
+                    <div class="q-number">3</div>
+                    <div class="q-text">How often do you ask teachers for help when you don't understand?</div>
+                </div>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 'q3', 'never')">
+                        <span class="option-emoji">🚫</span>
+                        <span class="option-label">Never</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q3', 'sometimes')">
+                        <span class="option-emoji">🤷</span>
+                        <span class="option-label">Sometimes</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q3', 'often')">
+                        <span class="option-emoji">🙋</span>
+                        <span class="option-label">Often</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q3', 'always')">
+                        <span class="option-emoji">🎯</span>
+                        <span class="option-label">Always</span>
+                    </div>
+                </div>
+                <input type="hidden" name="q3" id="q3">
+            </div>
+
+            <!-- Q4 -->
+            <div class="card">
+                <div class="question-header">
+                    <div class="q-number">4</div>
+                    <div class="q-text">Does teacher support improve your ability to focus and learn?</div>
+                </div>
+                <div class="options" style="grid-template-columns: 1fr 1fr;">
+                    <div class="option" onclick="selectOption(this, 'q4', 'yes')">
+                        <span class="option-emoji">🧠</span>
+                        <span class="option-label">YES</span>
+                        <span class="option-sublabel">Helps me focus</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q4', 'no')">
+                        <span class="option-emoji">😴</span>
+                        <span class="option-label">NO</span>
+                        <span class="option-sublabel">No difference</span>
+                    </div>
+                </div>
+                <input type="hidden" name="q4" id="q4">
+                <textarea name="q4_exp" class="textarea" placeholder="Tell us more about your experience... (optional)"></textarea>
+            </div>
+
+            <!-- Q5 -->
+            <div class="card">
+                <div class="question-header">
+                    <div class="q-number">5</div>
+                    <div class="q-text">Have you felt more confident in exams due to teacher encouragement?</div>
+                </div>
+                <div class="options" style="grid-template-columns: 1fr 1fr;">
+                    <div class="option" onclick="selectOption(this, 'q5', 'yes')">
+                        <span class="option-emoji">💪</span>
+                        <span class="option-label">YES</span>
+                        <span class="option-sublabel">Much more confident!</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q5', 'no')">
+                        <span class="option-emoji">😰</span>
+                        <span class="option-label">NO</span>
+                        <span class="option-sublabel">Still get nervous</span>
+                    </div>
+                </div>
+                <input type="hidden" name="q5" id="q5">
+            </div>
+
+            <!-- Q6 -->
+            <div class="card">
+                <div class="question-header">
+                    <div class="q-number">6</div>
+                    <div class="q-text">Would you be more engaged with more interactive feedback?</div>
+                </div>
+                <div class="options" style="grid-template-columns: 1fr 1fr;">
+                    <div class="option" onclick="selectOption(this, 'q6', 'yes')">
+                        <span class="option-emoji">🚀</span>
+                        <span class="option-label">YES</span>
+                        <span class="option-sublabel">I'd love that!</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'q6', 'no')">
+                        <span class="option-emoji">😕</span>
+                        <span class="option-label">NO</span>
+                        <span class="option-sublabel">Not necessary</span>
+                    </div>
+                </div>
+                <input type="hidden" name="q6" id="q6">
+                <textarea name="q6_exp" class="textarea" placeholder="Share your thoughts... (optional)"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit My Response</button>
+        </form>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <h2 id="thankYouName">Thank You!</h2>
+            <p id="thankYouMessage">Your response has been recorded.</p>
+            <button class="modal-btn" onclick="resetForm()">Submit Another</button>
+        </div>
+    </div>
+
+    <!-- Admin Trigger -->
+    <div class="admin-trigger" onclick="showResults()"></div>
+
+    <!-- Results Panel -->
+    <div class="results-panel" id="resultsPanel">
+        <button class="close-btn" onclick="hideResults()">✕</button>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalCount">0</div>
+                <div class="stat-label">Total Students</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="avgSupport">0</div>
+                <div class="stat-label">Avg Support</div>
+            </div>
+        </div>
+        <div class="table-wrap" id="resultsTable"></div>
+        <button class="export-btn" onclick="exportData()">📊 Export to CSV</button>
+    </div>
+
+    <script>
+        let responses = JSON.parse(localStorage.getItem('f4survey_v2') || '[]');
+
+        function selectOption(el, name, value) {
+            const parent = el.parentElement;
+            parent.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            el.classList.add('selected');
+            document.getElementById(name).value = value;
+            updateProgress();
+
+            if (name === 'q1') {
+                document.querySelectorAll('.scale-item').forEach((item, idx) => {
+                    item.classList.toggle('active', idx + 1 === value);
+                });
+            }
+        }
+
+        function updateProgress() {
+            const fields = ['student_name', 'student_class', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
+            let filled = 0;
+            fields.forEach(f => {
+                if (f === 'student_name' || f === 'student_class') {
+                    if (document.querySelector(`[name="${f}"]`).value.trim()) filled++;
+                } else {
+                    if (document.getElementById(f).value) filled++;
+                }
+            });
+            const pct = (filled / 8) * 100;
+            document.getElementById('progressBar').style.width = pct + '%';
+            document.getElementById('progressText').textContent = Math.round(pct) + '% Complete';
+        }
+
+        document.querySelectorAll('.input').forEach(input => {
+            input.addEventListener('input', updateProgress);
+        });
+
+        document.getElementById('surveyForm').addEventListener('submit', function(e) {
+            // Validation before sending
+            const name = document.querySelector('[name="student_name"]').value.trim();
+            const cls = document.querySelector('[name="student_class"]').value.trim();
+
+            if (!name || !cls) {
+                e.preventDefault();
+                alert('Please enter your name and class');
+                return;
+            }
+
+            const required = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
+            for (let q of required) {
+                if (!document.getElementById(q).value) {
+                    e.preventDefault();
+                    alert('Please answer question ' + q.replace('q', ''));
+                    return;
+                }
+            }
+
+            // Also save to localStorage as backup
+            const response = {
+                name: name,
+                class: cls,
+                time: new Date().toLocaleString(),
+                q1: parseInt(document.getElementById('q1').value),
+                q2: document.getElementById('q2').value,
+                q3: document.getElementById('q3').value,
+                q4: document.getElementById('q4').value,
+                q4_exp: document.querySelector('[name="q4_exp"]').value.trim(),
+                q5: document.getElementById('q5').value,
+                q6: document.getElementById('q6').value,
+                q6_exp: document.querySelector('[name="q6_exp"]').value.trim()
+            };
+            responses.push(response);
+            localStorage.setItem('f4survey_v2', JSON.stringify(responses));
+
+            // Show success modal (form will submit to FormSubmit)
+            document.getElementById('successModal').classList.add('show');
+        });
+
+        function resetForm() {
+            document.getElementById('surveyForm').reset();
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            document.querySelectorAll('.scale-item').forEach(item => item.classList.remove('active'));
+            document.getElementById('successModal').classList.remove('show');
+            document.getElementById('progressBar').style.width = '0%';
+            document.getElementById('progressText').textContent = '0% Complete';
+        }
+
+        function showResults() {
+            const panel = document.getElementById('resultsPanel');
+            const total = responses.length;
+
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('avgSupport').textContent = total > 0 
+                ? (responses.reduce((a,b) => a + b.q1, 0) / total).toFixed(1) 
+                : '0';
+
+            const tableDiv = document.getElementById('resultsTable');
+            if (total === 0) {
+                tableDiv.innerHTML = '<p style="color: rgba(255,255,255,0.5); text-align: center; padding: 40px;">No responses yet.</p>';
+            } else {
+                tableDiv.innerHTML = `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Class</th>
+                                <th style="text-align: center;">Q1</th>
+                                <th style="text-align: center;">Q2</th>
+                                <th style="text-align: center;">Q3</th>
+                                <th style="text-align: center;">Q4</th>
+                                <th style="text-align: center;">Q5</th>
+                                <th style="text-align: center;">Q6</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${responses.map(r => `
+                                <tr>
+                                    <td>${r.name}</td>
+                                    <td>${r.class}</td>
+                                    <td style="text-align: center;">${r.q1}</td>
+                                    <td style="text-align: center;"><span class="badge-${r.q2}">${r.q2}</span></td>
+                                    <td style="text-align: center;">${r.q3}</td>
+                                    <td style="text-align: center;"><span class="badge-${r.q4}">${r.q4}</span></td>
+                                    <td style="text-align: center;"><span class="badge-${r.q5}">${r.q5}</span></td>
+                                    <td style="text-align: center;"><span class="badge-${r.q6}">${r.q6}</span></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            }
+            panel.classList.add('show');
+        }
+
+        function hideResults() {
+            document.getElementById('resultsPanel').classList.remove('show');
+        }
+
+        function exportData() {
+            let csv = 'Name,Class,Time,Q1,Q2,Q3,Q4,Q4_Explain,Q5,Q6,Q6_Explain\n';
+            responses.forEach(r => {
+                csv += `"${r.name}","${r.class}","${r.time}",${r.q1},${r.q2},${r.q3},${r.q4},"${r.q4_exp || ''}",${r.q5},${r.q6},"${r.q6_exp || ''}"\n`;
+            });
+            const blob = new Blob([csv], {type: 'text/csv'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'F4_Survey_Results.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
